@@ -1,0 +1,9 @@
+Total records: 1570, cleaning actions: 8
+BNS 9: title 'Limit of punishment of offence made up of several' -> 'Limit of punishment of offence made up of several offences'
+BNS 117: title 'Voluntarily' -> 'Voluntarily causing grievous hurt'
+BNS 179: title 'Using as' -> 'Using as genuine, forged or counterfeit coin, Government stamp, currency-notes or bank-notes'
+BNS 236: title 'False' -> 'False statement made in declaration which is by law receivable as evidence'
+BNS 315: title 'Dishonest' -> 'Dishonest misappropriation of property possessed by deceased person at the time of his death'
+BNS 337: title 'Forgery of record of Court or of public register,' -> 'Forgery of record of Court or of public register, etc.'
+BNS 342: title 'Counterfeiting' -> 'Counterfeiting device or mark used for authenticating documents described in section 338, or possessing counterfeit marked material'
+BNS 352: title 'Intentional' -> 'Intentional insult with intent to provoke breach of peace'

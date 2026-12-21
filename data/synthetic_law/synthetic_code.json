@@ -1,0 +1,122 @@
+[
+  {
+    "act": "SYNTHETIC",
+    "section": "901",
+    "title": "Unauthorised Drone Harvest",
+    "text": "Whoever flies an autonomous aerial drone over a registered rooftop greenhouse without the grower's digital token and harvests any hydroponic produce commits unauthorised drone harvest.",
+    "exceptions": "Exception: Emergency municipal pest-control flights authorised in writing by the District Botanist.",
+    "punishment": "Shall be punished with fine up to fifty thousand credits or community greenhouse service for six months.",
+    "categories": ["theft_robbery", "trespass_damage"],
+    "related": ["902", "905"]
+  },
+  {
+    "act": "SYNTHETIC",
+    "section": "902",
+    "title": "Signal Spoofing of Irrigation Locks",
+    "text": "Whoever transmits a false radio beacon to unlock an automated canal sluice gate or rooftop cistern valve with intent to divert water dishonestly commits signal spoofing of irrigation locks.",
+    "exceptions": "",
+    "punishment": "Shall be punished with imprisonment up to two years and fine.",
+    "categories": ["cheating_breach", "trespass_damage"],
+    "related": ["901"]
+  },
+  {
+    "act": "SYNTHETIC",
+    "section": "903",
+    "title": "Tampering with Solar Battery Ledger",
+    "text": "Whoever alters the kilowatt-hour log inside a shared microgrid battery controller so as to shift energy charges onto another resident commits tampering with solar battery ledger.",
+    "exceptions": "",
+    "punishment": "Shall be punished with imprisonment up to three years or fine.",
+    "categories": ["documents_forgery", "cheating_breach"],
+    "related": ["904"]
+  },
+  {
+    "act": "SYNTHETIC",
+    "section": "904",
+    "title": "Impersonating a Grid Auditor",
+    "text": "Whoever wears a forged Microgrid Inspector badge or presents a false inspection warrant to gain entry into a residential power room commits impersonating a grid auditor.",
+    "exceptions": "",
+    "punishment": "Shall be punished with imprisonment up to one year.",
+    "categories": ["cheating_breach", "trespass_damage", "documents_forgery"],
+    "related": ["903"]
+  },
+  {
+    "act": "SYNTHETIC",
+    "section": "905",
+    "title": "Collective Cloud-Seed Diversion",
+    "text": "When two or more persons act with a shared plan to commit any offence under Sections 901 to 904, each person is liable as if the act were done by them alone.",
+    "exceptions": "",
+    "punishment": "Same punishment as the substantive offence committed.",
+    "categories": ["general"],
+    "related": ["901", "902"]
+  },
+  {
+    "act": "SYNTHETIC",
+    "section": "906",
+    "title": "Acoustic Harassment by Horn Amplifier",
+    "text": "Whoever deliberately operates an ultrasonic or high-decibel horn amplifier outside a hospital or night shelter after midnight to frighten occupants commits acoustic harassment.",
+    "exceptions": "Exception: Licensed ambulance sirens during active emergency transport.",
+    "punishment": "Shall be punished with fine up to twenty thousand credits.",
+    "categories": ["intimidation_insult", "public_order"],
+    "related": []
+  },
+  {
+    "act": "SYNTHETIC",
+    "section": "907",
+    "title": "Magnetic Sabotage of Tram Rails",
+    "text": "Whoever places high-strength neodymium blocks or conductive shunts upon a public maglev tram rail causing service disruption commits magnetic sabotage.",
+    "exceptions": "",
+    "punishment": "Shall be punished with imprisonment up to five years.",
+    "categories": ["trespass_damage", "public_order"],
+    "related": []
+  },
+  {
+    "act": "SYNTHETIC",
+    "section": "908",
+    "title": "Withholding Emergency Oxygen Capsule",
+    "text": "Whoever, being custodian of a mountain refuge depot, dishonestly conceals or refuses to release an emergency oxygen capsule to a stranded climber commits withholding emergency oxygen capsule.",
+    "exceptions": "",
+    "punishment": "Shall be punished with imprisonment up to four years.",
+    "categories": ["hurt_assault", "cheating_breach"],
+    "related": []
+  },
+  {
+    "act": "SYNTHETIC",
+    "section": "909",
+    "title": "Thermal Glare Assault",
+    "text": "Whoever intentionally aims a concentrated mirror array or high-power laser pointer at a vehicle driver's eyes causing temporary blindness or pain commits thermal glare assault.",
+    "exceptions": "",
+    "punishment": "Shall be punished with imprisonment up to two years and fine.",
+    "categories": ["hurt_assault"],
+    "related": []
+  },
+  {
+    "act": "SYNTHETIC",
+    "section": "910",
+    "title": "Forcible Confiscation of Transit Pass",
+    "text": "Whoever threatens a commuter with physical harm to compel surrender of a biometric transit pass commits forcible confiscation of transit pass.",
+    "exceptions": "",
+    "punishment": "Shall be punished with imprisonment up to three years.",
+    "categories": ["theft_robbery", "intimidation_insult"],
+    "related": []
+  },
+  {
+    "act": "SYNTHETIC",
+    "section": "911",
+    "title": "Unlicensed Bio-Compost Dumping",
+    "text": "Whoever deposits untreated chemical-laced bio-compost within fifty metres of a municipal drinking reservoir commits unlicensed bio-compost dumping.",
+    "exceptions": "",
+    "punishment": "Shall be punished with fine up to one lakh credits.",
+    "categories": ["public_order", "trespass_damage"],
+    "related": []
+  },
+  {
+    "act": "SYNTHETIC",
+    "section": "912",
+    "title": "Attempt to Commit a Synthetic Code Offence",
+    "text": "Whoever attempts to commit an offence punishable under this Synthetic Code and takes a substantial step towards its commission shall be punished with half the maximum term.",
+    "exceptions": "",
+    "punishment": "Half of the maximum imprisonment or fine prescribed for the offence.",
+    "categories": ["general"],
+    "related": []
+  }
+]

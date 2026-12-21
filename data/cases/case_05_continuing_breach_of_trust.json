@@ -1,0 +1,18 @@
+{
+  "case_id": "case_05_continuing_breach_of_trust",
+  "domain": "criminal",
+  "split": "unseen",
+  "expected_act": "BNS",
+  "needs_human_review": true,
+  "expected_sections": ["316"],
+  "text": "Between 10 June 2024 and 25 July 2024, warehouse manager Deepak Verma was entrusted with 500 bags of wheat belonging to Kisan Agro Traders in Indore for safe custody. During this period spanning June and July 2024, Deepak dishonestly sold 180 bags in the open market and pocketed the proceeds without accounting for them.",
+  "offline_facts": [
+    {
+      "fact_id": "F1",
+      "fact_domain": "criminal",
+      "description": "Criminal breach of trust by person entrusted with property who dishonestly misappropriates or converts it",
+      "keywords": ["criminal breach of trust", "entrusted with property", "dishonestly misappropriates"],
+      "quote": "entrusted with 500 bags of wheat belonging to Kisan Agro Traders in Indore for safe custody"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "case_id": "case_02_mixed_breakin_robbery",
+  "domain": "criminal",
+  "split": "tune",
+  "expected_act": "BNS",
+  "expected_sections": ["309", "329", "331", "115", "351", "3"],
+  "text": "On the night of 18 September 2024 at 1:30 AM, two men broke open the back door of Meena Devi's house in Jaipur and entered without permission. They took gold jewellery worth Rs. 1,50,000 from the bedroom cupboard. When the owner woke up and tried to stop them, both men acted together, beat him with a wooden stick causing swelling on his arm, and threatened to kill him if he called the police.",
+  "offline_facts": [
+    {
+      "fact_id": "F1",
+      "fact_domain": "criminal",
+      "description": "Two men broke open the back door of a house at night and committed house-trespass and house-breaking",
+      "keywords": ["house-breaking", "house-trespass", "criminal trespass", "night"],
+      "quote": "two men broke open the back door of Meena Devi's house in Jaipur and entered without permission"
+    },
+    {
+      "fact_id": "F2",
+      "fact_domain": "criminal",
+      "description": "Stole gold jewellery and committed robbery by voluntarily causing hurt while carrying away stolen property",
+      "keywords": ["theft", "robbery", "hurt", "gold jewellery"],
+      "quote": "took gold jewellery worth Rs. 1,50,000 from the bedroom cupboard"
+    },
+    {
+      "fact_id": "F3",
+      "fact_domain": "criminal",
+      "description": "Voluntarily caused hurt by beating the owner with a wooden stick causing swelling",
+      "keywords": ["voluntarily causing hurt", "beat", "pain", "injury"],
+      "quote": "beat him with a wooden stick causing swelling on his arm"
+    },
+    {
+      "fact_id": "F4",
+      "fact_domain": "criminal",
+      "description": "Criminal intimidation by threatening to kill the owner with injury to person",
+      "keywords": ["criminal intimidation", "threatened to kill", "threat"],
+      "quote": "threatened to kill him if he called the police"
+    },
+    {
+      "fact_id": "F5",
+      "fact_domain": "criminal",
+      "description": "Criminal act done by several persons in furtherance of common intention of all",
+      "keywords": ["common intention", "several persons", "acted together"],
+      "quote": "both men acted together"
+    }
+  ]
+}

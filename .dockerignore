@@ -1,0 +1,17 @@
+.git
+.venv
+venv
+__pycache__
+*.pyc
+.pytest_cache
+.env
+.env.local
+outputs
+data/processed
+data/criminal/*.pdf
+data/civil/*.pdf
+data/family/*.pdf
+data/cases.zip
+*.db
+*.sqlite
+*.pkl

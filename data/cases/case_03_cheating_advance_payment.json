@@ -1,0 +1,28 @@
+{
+  "case_id": "case_03_cheating_advance_payment",
+  "domain": "mixed",
+  "split": "tune",
+  "expected_act": "BNS+CONTRACT_1872",
+  "expected_sections_by_act": {
+    "BNS": ["318"],
+    "CONTRACT_1872": ["17", "73"]
+  },
+  "expected_sections": ["318", "17", "73"],
+  "text": "On 3 October 2024 in Pune, accused Vikram Shah falsely represented himself as an authorised wholesaler of solar panels and showed forged dealership brochures to shopkeeper Anita Joshi. Relying on his promise to deliver 20 panels within a week, Anita transferred Rs. 2,40,000 to Vikram's bank account. Vikram never owned any stock, switched off his phone, and misappropriated the money. Anita seeks criminal prosecution for cheating and civil refund with compensation for breach of contract.",
+  "offline_facts": [
+    {
+      "fact_id": "F1",
+      "fact_domain": "criminal",
+      "description": "Deceived buyer with forged dealership brochures and dishonest inducement from the start to deliver money",
+      "keywords": ["cheating", "dishonestly induces", "deceiving", "delivery of property"],
+      "quote": "falsely represented himself as an authorised wholesaler of solar panels and showed forged dealership brochures"
+    },
+    {
+      "fact_id": "F2",
+      "fact_domain": "civil",
+      "description": "Fraud and breach of contract by seller failing to deliver goods causing monetary loss and compensation",
+      "keywords": ["fraud", "breach of contract", "compensation for loss", "damages"],
+      "quote": "transferred Rs. 2,40,000 to Vikram's bank account. Vikram never owned any stock"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "case_id": "case_01_property_theft",
+  "domain": "criminal",
+  "split": "tune",
+  "expected_act": "BNS",
+  "expected_sections": ["303"],
+  "text": "On 14 August 2024, complainant Ramesh Kumar parked his bicycle outside the local post office in Bengaluru without locking it. At around 11:15 AM, accused Suresh quietly walked away with the bicycle without Ramesh Kumar's consent and hid it behind a shop two streets away. A CCTV camera captured Suresh taking the bicycle.",
+  "offline_facts": [
+    {
+      "fact_id": "F1",
+      "fact_domain": "criminal",
+      "description": "Accused dishonestly took movable property bicycle out of possession without consent",
+      "keywords": ["theft", "movable property", "dishonestly", "without consent"],
+      "quote": "accused Suresh quietly walked away with the bicycle without Ramesh Kumar's consent"
+    }
+  ]
+}

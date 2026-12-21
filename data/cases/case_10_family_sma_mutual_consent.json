@@ -1,0 +1,20 @@
+{
+  "case_id": "case_10_family_sma_mutual_consent",
+  "domain": "family",
+  "split": "unseen",
+  "expected_act": "SMA_1954",
+  "expected_sections_by_act": {
+    "SMA_1954": ["28"]
+  },
+  "expected_sections": ["28"],
+  "text": "Spouses Rohan Nair and Sarah Thomas registered a civil interfaith marriage under the Special Marriage Act on 12 June 2021 in Bengaluru, Karnataka. They have been living separately for over eighteen months due to irreconcilable differences, have not been able to live together, and have mutually agreed that their marriage should be dissolved by a joint petition for divorce by mutual consent.",
+  "offline_facts": [
+    {
+      "fact_id": "F1",
+      "fact_domain": "family",
+      "description": "Joint petition for divorce by mutual consent after living separately for more than one year and mutually agreeing to dissolve marriage",
+      "keywords": ["divorce by mutual consent", "living separately", "mutually agreed", "dissolved"],
+      "quote": "mutually agreed that their marriage should be dissolved by a joint petition for divorce by mutual consent"
+    }
+  ]
+}

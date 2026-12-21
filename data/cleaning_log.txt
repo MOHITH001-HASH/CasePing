@@ -1,0 +1,78 @@
+1570 records, 77 changes
+IPC 153AA: split out of section 153A
+IPC 376AB: split out of section 376A
+IPC 376DA: split out of section 376D
+IPC 376DB: split out of section 376DA
+IPC 17: placeholder replaced with text from source
+IPC 53A: marked active
+IPC 122: marked active
+IPC 217: marked active
+CONTRACT_1872 1: marked active
+CONTRACT_1872 10: marked active
+CONTRACT_1872 60: marked active
+TPA_1882 44: marked active
+IPC 52A: removed page junk / trailing heading
+IPC 106: removed page junk / trailing heading
+IPC 120: removed page junk / trailing heading
+IPC 120B: removed page junk / trailing heading
+IPC 130: removed page junk / trailing heading
+IPC 171: removed page junk / trailing heading
+IPC 171H: removed page junk / trailing heading
+IPC 190: removed page junk / trailing heading
+IPC 229A: removed page junk / trailing heading
+IPC 263A: removed page junk / trailing heading
+IPC 267: removed page junk / trailing heading
+IPC 294A: removed page junk / trailing heading
+IPC 298: removed page junk / trailing heading
+IPC 377: removed page junk / trailing heading
+IPC 462: removed page junk / trailing heading
+IPC 498: removed page junk / trailing heading
+IPC 498A: removed page junk / trailing heading
+IPC 502: removed page junk / trailing heading
+IPC 510: removed page junk / trailing heading
+BNS 1: removed page junk / trailing heading
+BNS 3: removed page junk / trailing heading
+BNS 44: removed page junk / trailing heading
+BNS 62: removed page junk / trailing heading
+BNS 99: removed page junk / trailing heading
+BNS 146: removed page junk / trailing heading
+BNS 158: removed page junk / trailing heading
+BNS 168: removed page junk / trailing heading
+BNS 177: removed page junk / trailing heading
+BNS 188: removed page junk / trailing heading
+BNS 197: removed page junk / trailing heading
+BNS 205: removed page junk / trailing heading
+BNS 226: removed page junk / trailing heading
+BNS 297: removed page junk / trailing heading
+BNS 302: removed page junk / trailing heading
+BNS 334: removed page junk / trailing heading
+CONTRACT_1872 2: removed page junk / trailing heading
+CONTRACT_1872 9: removed page junk / trailing heading
+CONTRACT_1872 30: removed page junk / trailing heading
+CONTRACT_1872 36: removed page junk / trailing heading
+CONTRACT_1872 67: removed page junk / trailing heading
+CONTRACT_1872 72: removed page junk / trailing heading
+CONTRACT_1872 123: removed page junk / trailing heading
+CONTRACT_1872 147: removed page junk / trailing heading
+SPECIFIC_RELIEF_1963 6: removed page junk / trailing heading
+SPECIFIC_RELIEF_1963 10: removed page junk / trailing heading
+SPECIFIC_RELIEF_1963 13: removed page junk / trailing heading
+SPECIFIC_RELIEF_1963 15: removed page junk / trailing heading
+SPECIFIC_RELIEF_1963 18: removed page junk / trailing heading
+SPECIFIC_RELIEF_1963 20A: removed page junk / trailing heading
+SPECIFIC_RELIEF_1963 22: removed page junk / trailing heading
+SPECIFIC_RELIEF_1963 26: removed page junk / trailing heading
+SPECIFIC_RELIEF_1963 28: removed page junk / trailing heading
+SPECIFIC_RELIEF_1963 34: removed page junk / trailing heading
+SPECIFIC_RELIEF_1963 40: removed page junk / trailing heading
+SPECIFIC_RELIEF_1963 42: removed page junk / trailing heading
+TPA_1882 4: removed page junk / trailing heading
+TPA_1882 53A: removed page junk / trailing heading
+TPA_1882 57: removed page junk / trailing heading
+TPA_1882 104: removed page junk / trailing heading
+TPA_1882 117: removed page junk / trailing heading
+TPA_1882 129: removed page junk / trailing heading
+CONSUMER_2019 1: removed page junk / trailing heading
+SMA_1954 41: removed page junk / trailing heading
+SMA_1954 SCH1: First Schedule kept as its own record
+SMA_1954 51: schedules removed from section text

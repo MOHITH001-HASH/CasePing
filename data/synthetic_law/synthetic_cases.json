@@ -1,0 +1,14 @@
+[
+  {
+    "case_id": "synthetic_case_01",
+    "expected_act": "SYNTHETIC",
+    "expected_sections": ["901", "905"],
+    "text": "On 5 November 2025, two neighbours acting under a shared plan flew an autonomous aerial drone over Priya's registered rooftop greenhouse without her digital token and harvested twelve crates of hydroponic strawberries."
+  },
+  {
+    "case_id": "synthetic_case_02",
+    "expected_act": "SYNTHETIC",
+    "expected_sections": ["903", "904"],
+    "text": "On 20 November 2025, accused Kunal wore a forged Microgrid Inspector badge to gain entry into the apartment power room and altered the kilowatt-hour log inside the shared microgrid battery controller to shift his electricity charges onto another resident."
+  }
+]

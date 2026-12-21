@@ -1,0 +1,31 @@
+# Environment & secrets
+.env
+.env.local
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Generated data indexes, raw large PDFs & outputs
+data/processed/
+data/extra/
+data/cases.zip
+data/criminal/*.pdf
+data/civil/*.pdf
+data/family/*.pdf
+outputs/
+outputs.zip
+*.zip
+*.db
+*.sqlite
+*.pkl
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

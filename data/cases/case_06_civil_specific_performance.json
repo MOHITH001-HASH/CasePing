@@ -1,0 +1,28 @@
+{
+  "case_id": "case_06_civil_specific_performance",
+  "domain": "civil",
+  "split": "tune",
+  "expected_act": "SPECIFIC_RELIEF_1963+TPA_1882",
+  "expected_sections_by_act": {
+    "SPECIFIC_RELIEF_1963": ["10", "38"],
+    "TPA_1882": ["54"]
+  },
+  "expected_sections": ["10", "38", "54"],
+  "text": "On 15 March 2022 in Hyderabad, buyer Karthik Rao executed a written agreement to purchase an immovable residential plot from seller Raghuvaran for Rs. 40,00,000 and paid Rs. 10,00,000 earnest money. Karthik was always ready and willing to pay the balance, but Raghuvaran refused to execute the registered sale deed and threatened to sell the plot to a third party. Karthik seeks specific performance of the contract and a perpetual injunction.",
+  "offline_facts": [
+    {
+      "fact_id": "F1",
+      "fact_domain": "civil",
+      "description": "Buyer seeks specific performance of contract for sale of immovable property and perpetual injunction against alienation",
+      "keywords": ["specific performance", "perpetual injunction", "contracts"],
+      "quote": "Karthik seeks specific performance of the contract and a perpetual injunction"
+    },
+    {
+      "fact_id": "F2",
+      "fact_domain": "civil",
+      "description": "Sale of immovable property and execution of registered sale deed for consideration",
+      "keywords": ["sale", "immovable property", "registered instrument", "price paid"],
+      "quote": "executed a written agreement to purchase an immovable residential plot from seller Raghuvaran"
+    }
+  ]
+}

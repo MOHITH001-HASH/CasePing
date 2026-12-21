@@ -1,0 +1,20 @@
+{
+  "case_id": "case_07_civil_consumer_defective_goods",
+  "domain": "civil",
+  "split": "tune",
+  "expected_act": "CONSUMER_2019",
+  "expected_sections_by_act": {
+    "CONSUMER_2019": ["2", "35"]
+  },
+  "expected_sections": ["2", "35"],
+  "text": "On 11 January 2024 in Chennai, consumer Neha Menon purchased a refrigerator for Rs. 52,000 from Metro Appliances. Within two weeks the compressor failed repeatedly, and the seller refused repair or replacement despite valid warranty terms, amounting to defective goods and deficiency in service. Neha seeks to file a consumer complaint before the District Consumer Disputes Redressal Commission.",
+  "offline_facts": [
+    {
+      "fact_id": "F1",
+      "fact_domain": "civil",
+      "description": "Consumer complaint regarding defective goods and deficiency in service before District Commission",
+      "keywords": ["consumer", "defect", "deficiency", "complaint", "District Commission"],
+      "quote": "amounting to defective goods and deficiency in service. Neha seeks to file a consumer complaint"
+    }
+  ]
+}

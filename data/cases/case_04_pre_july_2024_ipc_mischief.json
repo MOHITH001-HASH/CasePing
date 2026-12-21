@@ -1,0 +1,24 @@
+{
+  "case_id": "case_04_pre_july_2024_ipc_mischief",
+  "domain": "criminal",
+  "split": "tune",
+  "expected_act": "IPC",
+  "expected_sections": ["425", "427", "447"],
+  "text": "On 12 May 2024, neighbour Harish entered the fenced agricultural plot of Mohan Lal in Lucknow without permission and deliberately smashed the irrigation pump and water pipeline with an iron rod, causing Rs. 45,000 in damage to property.",
+  "offline_facts": [
+    {
+      "fact_id": "F1",
+      "fact_domain": "criminal",
+      "description": "Criminal trespass by entering agricultural plot without permission",
+      "keywords": ["criminal trespass", "entered", "property"],
+      "quote": "entered the fenced agricultural plot of Mohan Lal in Lucknow without permission"
+    },
+    {
+      "fact_id": "F2",
+      "fact_domain": "criminal",
+      "description": "Mischief causing destruction and wrongful damage to property exceeding fifty rupees",
+      "keywords": ["mischief", "damage", "destruction of property", "fifty rupees"],
+      "quote": "deliberately smashed the irrigation pump and water pipeline with an iron rod, causing Rs. 45,000 in damage"
+    }
+  ]
+}

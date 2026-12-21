@@ -1,0 +1,28 @@
+{
+  "case_id": "case_09_family_hma_divorce_and_cruelty",
+  "domain": "mixed",
+  "split": "tune",
+  "expected_act": "HMA_1955+BNS",
+  "expected_sections_by_act": {
+    "HMA_1955": ["13", "24"],
+    "BNS": ["85"]
+  },
+  "expected_sections": ["13", "24", "85"],
+  "text": "Petitioner Kavita Sharma and respondent Rohit Sharma are Hindus whose marriage was solemnized according to Hindu rites on 20 November 2020 in Jaipur, Rajasthan. From August 2024 onwards, Rohit and his parents harassed Kavita with unlawful dowry demands and subjected her to physical and mental cruelty, forcing her out of the matrimonial home. Kavita seeks a decree of divorce on grounds of cruelty, interim maintenance pendente lite, and separate criminal action against her husband for cruelty.",
+  "offline_facts": [
+    {
+      "fact_id": "F1",
+      "fact_domain": "family",
+      "description": "Hindu marriage dissolution by decree of divorce on ground of cruelty and interim maintenance pendente lite",
+      "keywords": ["divorce", "cruelty", "maintenance pendente lite", "marriage solemnized"],
+      "quote": "Kavita seeks a decree of divorce on grounds of cruelty, interim maintenance pendente lite"
+    },
+    {
+      "fact_id": "F2",
+      "fact_domain": "criminal",
+      "description": "Husband or relative of husband subjecting a woman to cruelty and harassment for unlawful dowry demands",
+      "keywords": ["husband or relative of husband", "cruelty", "woman", "harassment"],
+      "quote": "Rohit and his parents harassed Kavita with unlawful dowry demands and subjected her to physical and mental cruelty"
+    }
+  ]
+}
