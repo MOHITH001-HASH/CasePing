@@ -1,0 +1,8 @@
+{
+  "case_id": "unseen_11_family_sma_cruelty_contested",
+  "domain": "family",
+  "split": "unseen",
+  "expected_act": "SMA_1954",
+  "expected_sections": ["27"],
+  "text": "Petitioner Priya Thomas and respondent Sameer Khan registered a civil interfaith marriage under the Special Marriage Act, 1954 on 4 September 2021 in Thiruvananthapuram, Kerala. Since 2023, Sameer subjected Priya to persistent mental cruelty, humiliation, and abandonment without any criminal complaint sought. Priya now files a contested petition for divorce on grounds of cruelty."
+}

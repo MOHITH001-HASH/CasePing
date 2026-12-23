@@ -80,15 +80,15 @@ class CasePingPipeline:
 
         if act == "CONTRACT_1872":
             if any(k in text_l or k in relief_l for k in ("compensation", "damages", "breach", "refund", "non-delivery")):
-                to_add.append(("73", "rule:civil_compensation_claim"))
+                to_add.extend([("73", "rule:civil_compensation_claim"), ("75", "rule:rescission_compensation")])
             if any(k in text_l for k in ("fraud", "forged", "false", "deceiv", "misrepresent")):
-                to_add.append(("17", "rule:civil_fraud_claim"))
+                to_add.extend([("17", "rule:civil_fraud_claim"), ("19", "rule:voidable_fraud")])
 
         if act == "BNS":
             if extraction.family_metadata.cruelty_alleged or any(
                 k in text_l for k in ("dowry", "cruelty", "matrimonial", "harassed")
             ):
-                to_add.append(("85", "rule:matrimonial_cruelty"))
+                to_add.extend([("85", "rule:matrimonial_cruelty"), ("86", "rule:cruelty_definition")])
             if any(k in text_l for k in ("two men", "both men", "acted together", "acting together", "shared plan", "common intention")):
                 to_add.append(("3", "rule:common_intention"))
             if any(k in text_l for k in ("broke open", "break-in", "broke into", "house-breaking", "without permission")):
@@ -114,12 +114,22 @@ class CasePingPipeline:
                 to_add.append(("316", "rule:criminal_breach_of_trust"))
 
         if act == "CONSUMER_2019":
-            if any(k in text_l for k in ("consumer complaint", "district commission", "redressal commission", "defective goods", "deficiency in service")):
-                to_add.extend([("35", "rule:consumer_complaint"), ("2", "rule:consumer_definitions")])
+            if any(k in text_l for k in ("consumer complaint", "consumer protection", "district commission", "redressal commission", "defective", "deficient", "deficiency in service")):
+                to_add.extend([
+                    ("35", "rule:consumer_complaint"),
+                    ("2", "rule:consumer_definitions"),
+                    ("34", "rule:consumer_jurisdiction"),
+                    ("39", "rule:consumer_reliefs"),
+                ])
 
         if act == "SPECIFIC_RELIEF_1963":
             if "specific performance" in text_l:
-                to_add.append(("10", "rule:specific_performance"))
+                to_add.extend([
+                    ("10", "rule:specific_performance"),
+                    ("14", "rule:contracts_not_enforceable"),
+                    ("16", "rule:personal_bars"),
+                    ("20", "rule:substituted_performance"),
+                ])
             if "perpetual injunction" in text_l or "injunction" in text_l:
                 to_add.append(("38", "rule:perpetual_injunction"))
 
@@ -127,7 +137,7 @@ class CasePingPipeline:
             if any(k in text_l for k in ("lease", "tenancy", "month-to-month", "notice to quit")):
                 to_add.extend([("105", "rule:lease_defined"), ("106", "rule:lease_notice")])
             if any(k in text_l for k in ("sale deed", "immovable", "purchase")):
-                to_add.append(("54", "rule:sale_of_immovable"))
+                to_add.extend([("54", "rule:sale_of_immovable"), ("55", "rule:buyer_seller_liabilities")])
 
         if act == "HMA_1955":
             if "cruelty" in text_l or "divorce" in text_l:
@@ -137,13 +147,17 @@ class CasePingPipeline:
 
         if act == "SMA_1954":
             if "mutual consent" in text_l or "mutually agreed" in text_l:
-                to_add.append(("28", "rule:mutual_consent_divorce"))
+                to_add.extend([("28", "rule:mutual_consent_divorce"), ("29", "rule:one_year_bar")])
 
         if act == "IPC":
             if extraction.family_metadata.cruelty_alleged or any(
                 k in text_l for k in ("dowry", "cruelty", "matrimonial", "harassed")
             ):
                 to_add.append(("498A", "rule:matrimonial_cruelty"))
+            if any(k in text_l for k in ("two men", "both men", "acted together", "acting together", "shared plan", "common intention")):
+                to_add.append(("34", "rule:common_intention"))
+            if any(k in text_l for k in ("fracture", "grievous hurt")):
+                to_add.extend([("320", "rule:grievous_hurt"), ("325", "rule:punishment_grievous_hurt")])
             if any(k in text_l for k in ("mischief", "smashed", "damaged", "destroyed", "damage to property")):
                 to_add.extend([("425", "rule:mischief"), ("427", "rule:mischief_damage")])
             if any(k in text_l for k in ("entered", "without permission", "trespass")):

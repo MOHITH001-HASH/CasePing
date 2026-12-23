@@ -1,0 +1,8 @@
+{
+  "case_id": "unseen_10_family_hma_desertion_alimony",
+  "domain": "family",
+  "split": "unseen",
+  "expected_act": "HMA_1955",
+  "expected_sections": ["13", "25"],
+  "text": "Petitioner Meenakshi Iyer and respondent Arvind Iyer are Hindus married according to Hindu ceremonies on 18 November 2018 in Madurai, Tamil Nadu. Since April 2022, Arvind voluntarily left the matrimonial home without reasonable cause and has deserted Meenakshi continuously for over three years. Meenakshi seeks a decree of divorce on grounds of desertion and permanent alimony and maintenance at the time of passing the decree."
+}

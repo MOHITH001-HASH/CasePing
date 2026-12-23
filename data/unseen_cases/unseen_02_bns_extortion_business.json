@@ -1,0 +1,8 @@
+{
+  "case_id": "unseen_02_bns_extortion_business",
+  "domain": "criminal",
+  "split": "unseen",
+  "expected_act": "BNS",
+  "expected_sections": ["308", "351"],
+  "text": "On 5 October 2024 in Ahmedabad, former accountant Prateek Modi called textile trader Farhan Siddiqui and threatened to harm Farhan's reputation and destroy his factory by fire unless Farhan transferred Rs. 3,00,000 to Prateek's account within 48 hours. Fearing injury to his factory and life, Farhan transferred Rs. 1,00,000 as a first instalment."
+}

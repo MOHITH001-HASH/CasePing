@@ -1,0 +1,8 @@
+{
+  "case_id": "unseen_09_civil_tpa_mortgage_redemption",
+  "domain": "civil",
+  "split": "unseen",
+  "expected_act": "TPA_1882",
+  "expected_sections": ["60"],
+  "text": "On 12 March 2022 in Surat, landowner Bhavesh Patel executed a registered simple mortgage deed over his commercial plot in favour of lender Kiran Shah for a loan of Rs. 15,00,000 repayable within two years. On 10 March 2024, Bhavesh tendered the entire principal and interest, but Kiran refused to return the original title deeds or execute a reconveyance, and Bhavesh sues for redemption of mortgage."
+}

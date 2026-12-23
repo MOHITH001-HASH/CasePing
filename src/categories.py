@@ -291,6 +291,8 @@ BNS_RELATED_SEEDS: dict[str, list[str]] = {
 RELATED_SEEDS_BY_ACT: dict[str, dict[str, list[str]]] = {
     "BNS": BNS_RELATED_SEEDS,
     "IPC": {
+        "320": ["325", "326"],
+        "323": ["325", "34", "341"],
         "378": ["379", "380", "390", "392"],
         "390": ["392", "378", "323"],
         "405": ["406", "415", "420"],

@@ -78,6 +78,9 @@ def apply_guardrails(
         notes: list[str] = list(item.guardrail_notes)
         has_valid_quote = quote_exists_in_case(item.supporting_quote, case_text)
         status = item.status
+        cleaned_quote = item.supporting_quote
+        if status == "background" and not has_valid_quote:
+            cleaned_quote = ""
 
         if status == "applies" and not has_valid_quote:
             status = "needs_more_information"
@@ -123,7 +126,7 @@ def apply_guardrails(
                 relevant_subsection=item.relevant_subsection,
                 title=db_sec.title,
                 status=status,
-                supporting_quote=item.supporting_quote,
+                supporting_quote=cleaned_quote,
                 reason=item.reason,
                 section_text=db_sec.text,
                 exceptions=db_sec.exceptions,

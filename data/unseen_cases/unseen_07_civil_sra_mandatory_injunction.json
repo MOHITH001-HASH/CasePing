@@ -1,0 +1,8 @@
+{
+  "case_id": "unseen_07_civil_sra_mandatory_injunction",
+  "domain": "civil",
+  "split": "unseen",
+  "expected_act": "SPECIFIC_RELIEF_1963",
+  "expected_sections": ["39"],
+  "text": "In July 2024 in Mysuru, neighbour Prakash built a permanent brick wall across the common passage, blocking rainwater drainage from complainant Rekha Rao's house. Rekha seeks a mandatory injunction compelling Prakash to demolish the obstruction and restore the drainage passage."
+}

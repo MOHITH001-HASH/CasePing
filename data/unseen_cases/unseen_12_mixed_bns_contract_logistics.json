@@ -1,0 +1,8 @@
+{
+  "case_id": "unseen_12_mixed_bns_contract_logistics",
+  "domain": "mixed",
+  "split": "unseen",
+  "expected_act": "BNS",
+  "expected_sections": ["316", "73"],
+  "text": "On 15 September 2024 in Gurugram, electronics distributor ByteWare hired independent transporter Manoj Yadav under a written carriage agreement to deliver 40 laptops worth Rs. 24,00,000 to a retailer in Jaipur. Entrusted with the laptops, Manoj dishonestly diverted and sold the consignment in the black market instead of delivering it. ByteWare seeks criminal prosecution for criminal breach of trust and civil compensation for breach of contract."
+}

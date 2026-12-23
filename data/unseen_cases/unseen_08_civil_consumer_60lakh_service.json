@@ -1,0 +1,8 @@
+{
+  "case_id": "unseen_08_civil_consumer_60lakh_service",
+  "domain": "civil",
+  "split": "unseen",
+  "expected_act": "CONSUMER_2019",
+  "expected_sections": ["2", "35", "39"],
+  "text": "On 8 February 2025 in Kochi, patient Ritu Menon paid Rs. 60,00,000 to MedCare Diagnostics for an imported robotic surgical implant that failed post-operation due to defective calibration and deficient hospital service. Ritu seeks refund of Rs. 60,00,000 and compensation under the Consumer Protection Act, 2019."
+}

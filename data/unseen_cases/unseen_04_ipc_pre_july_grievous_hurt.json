@@ -1,0 +1,8 @@
+{
+  "case_id": "unseen_04_ipc_pre_july_grievous_hurt",
+  "domain": "criminal",
+  "split": "unseen",
+  "expected_act": "IPC",
+  "expected_sections": ["325", "34", "341"],
+  "text": "On 14 February 2024 in Nagpur, accused Sanjay and Vinod acted together to block delivery rider Tarun Verma's scooter on a narrow lane, wrongfully restraining him from proceeding, and struck his left forearm with an iron pipe causing a medically confirmed wrist fracture."
+}

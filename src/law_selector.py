@@ -361,6 +361,10 @@ def select_laws_for_case(
             if assumption_note:
                 crim_plan.reason = f"{crim_plan.reason} ({assumption_note})"
                 crim_plan.warnings.append(f"Date note: {assumption_note}.")
+            if crim_plan.needs_human_review:
+                missing_questions.append(
+                    "Continuing offence spans 1 July 2024: confirm the exact date(s) on which each alleged criminal act occurred to verify IPC vs BNS applicability."
+                )
             plans.append(crim_plan)
         if crim_reason:
             review_reasons.append(crim_reason)
@@ -418,6 +422,33 @@ def select_laws_for_case(
         # Only search the family Act once we actually know which Act applies (never guess from names)
         if fam_plan is not None and not fam_missing:
             plans.append(fam_plan)
+
+    # 4. External / unloaded statute flags so notes never stay silent when cases touch uncovered Acts
+    plan_by_act = {p.act: p for p in plans}
+    if "TPA_1882" in plan_by_act and any(k in lower_text for k in ("kolkata", "west bengal")) and any(
+        k in lower_text for k in ("lease", "tenant", "tenancy", "rent")
+    ):
+        plan_by_act["TPA_1882"].warnings.append(
+            "Related law not loaded: State rent-control legislation (e.g. West Bengal Premises Tenancy Act, 1997 for Kolkata premises) may override TPA Section 106."
+        )
+    if (extraction.family_metadata.cruelty_alleged or "dowry" in lower_text) and ("family" in domains or "BNS" in plan_by_act or "IPC" in plan_by_act):
+        target = plan_by_act.get("BNS") or plan_by_act.get("IPC") or plan_by_act.get("HMA_1955")
+        if target is not None:
+            target.warnings.append(
+                "Related laws not loaded: Dowry Prohibition Act, 1961 and Protection of Women from Domestic Violence Act, 2005 are outside the loaded 8-Act corpus."
+            )
+    if "CONTRACT_1872" in plan_by_act and any(
+        k in lower_text for k in ("deliver", "delivery", "goods", "panels", "wholesaler", "stock", "machinery")
+    ):
+        plan_by_act["CONTRACT_1872"].warnings.append(
+            "Related law not loaded: Sale of Goods Act, 1930 may also apply to agreements for sale/delivery of movable goods."
+        )
+    if "SPECIFIC_RELIEF_1963" in plan_by_act and any(
+        k in lower_text for k in ("immovable", "plot", "sale deed", "registered")
+    ):
+        plan_by_act["SPECIFIC_RELIEF_1963"].warnings.append(
+            "Related laws not loaded: Registration Act, 1908 (e.g. ss. 17, 49) and Limitation Act, 1963 are outside the loaded 8-Act corpus."
+        )
 
     has_civil = any(p.law_type == "civil" for p in plans) or ("civil" in domains) or ("family" in domains)
     needs_review = bool(review_reasons or missing_questions or any(p.needs_human_review for p in plans))

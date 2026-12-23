@@ -1,0 +1,8 @@
+{
+  "case_id": "unseen_06_civil_contract_penalty_delay",
+  "domain": "civil",
+  "split": "unseen",
+  "expected_act": "CONTRACT_1872",
+  "expected_sections": ["73", "74"],
+  "text": "On 10 January 2024 in Pune, Nova Logistics entered into a written software implementation contract with Apex Systems specifying a liquidated damages clause of Rs. 2,00,000 if deployment failed to go live by 30 June 2024. Apex Systems missed the deadline by four months, causing operational losses, and Nova Logistics claims compensation under the stipulated damages clause."
+}

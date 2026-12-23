@@ -1,0 +1,8 @@
+{
+  "case_id": "unseen_05_ipc_dishonest_misappropriation_watch",
+  "domain": "criminal",
+  "split": "unseen",
+  "expected_act": "IPC",
+  "expected_sections": ["403"],
+  "text": "On 3 May 2024 during a train journey from Bhopal to Delhi, passenger Nitin Kulkarni found a leather pouch containing a gold wristwatch and a name card with the owner Ajay Deshmukh's phone number on the berth. Instead of returning it, Nitin sold the watch to a jeweller in Agra and kept the money."
+}

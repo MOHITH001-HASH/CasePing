@@ -130,9 +130,15 @@ def main() -> None:
             write_jsonl=True,
         )
 
-    if args.mapping:
-        mapped_rows = load_mapping_file(args.mapping, store)
-        print(f"Loaded {mapped_rows} bidirectional mapping entries from {args.mapping}")
+    mapping_path = args.mapping
+    if mapping_path is None:
+        default_mapping = settings.data_dir / "mappings_ipc_bns.json"
+        if default_mapping.exists():
+            mapping_path = default_mapping
+
+    if mapping_path:
+        mapped_rows = load_mapping_file(mapping_path, store)
+        print(f"Loaded {mapped_rows} bidirectional mapping entries from {mapping_path}")
 
 
 if __name__ == "__main__":

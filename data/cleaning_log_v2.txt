@@ -1,9 +1,290 @@
-Total records: 1570, cleaning actions: 8
-BNS 9: title 'Limit of punishment of offence made up of several' -> 'Limit of punishment of offence made up of several offences'
-BNS 117: title 'Voluntarily' -> 'Voluntarily causing grievous hurt'
-BNS 179: title 'Using as' -> 'Using as genuine, forged or counterfeit coin, Government stamp, currency-notes or bank-notes'
-BNS 236: title 'False' -> 'False statement made in declaration which is by law receivable as evidence'
-BNS 315: title 'Dishonest' -> 'Dishonest misappropriation of property possessed by deceased person at the time of his death'
-BNS 337: title 'Forgery of record of Court or of public register,' -> 'Forgery of record of Court or of public register, etc.'
-BNS 342: title 'Counterfeiting' -> 'Counterfeiting device or mark used for authenticating documents described in section 338, or possessing counterfeit marked material'
-BNS 352: title 'Intentional' -> 'Intentional insult with intent to provoke breach of peace'
+Total records: 1570, cleaning actions: 289
+IPC 5: cleaned margin/footer/OCR/heading noise from text
+IPC 75: cleaned margin/footer/OCR/heading noise from text
+IPC 140: cleaned margin/footer/OCR/heading noise from text
+IPC 160: cleaned margin/footer/OCR/heading noise from text
+IPC 489E: cleaned margin/footer/OCR/heading noise from text
+IPC 492: cleaned margin/footer/OCR/heading noise from text
+BNS 10: title 'Punishment of' -> 'Punishment of person guilty of one of several offences, judgment stating that it is doubtful of which'
+BNS 13: cleaned margin/footer/OCR/heading noise from text
+BNS 14: title 'Act done by a' -> 'Act done by a person bound, or by mistake of fact believing himself bound, by law'
+BNS 22: title 'Act of a' -> 'Act of a person incapable of judgment by reason of intoxication caused against his will'
+BNS 27: title 'Act done in' -> 'Act done in good faith for benefit of child or person of unsound mind, by, or by consent of guardian'
+BNS 35: title 'Right of' -> 'Right of private defence of body and of property'
+BNS 41: title 'When right of' -> 'When right of private defence of property extends to causing death'
+BNS 48: title 'Abetment' -> 'Abetment outside India for offence in India'
+BNS 53: title 'Liability of' -> 'Liability of abettor for an effect caused by act abetted different from that intended by abettor'
+BNS 60: title 'Concealing' -> 'Concealing design to commit offence punishable with death or imprisonment for life'
+BNS 61: title 'Criminal' -> 'Criminal conspiracy'
+BNS 62: title 'Punishment for' -> 'Punishment for attempting to commit offences punishable with imprisonment for life or other imprisonment'
+BNS 69: title 'Sexual' -> 'Sexual intercourse by employing deceitful means, etc'
+BNS 71: title 'Punishment' -> 'Punishment for attempting to commit offences punishable with imprisonment for life or other imprisonment'
+BNS 85: title 'Husband or relative of husband of  a woman' -> 'Husband or relative of husband of a woman subjecting her to cruelty'
+BNS 89: title 'Causing' -> 'Causing miscarriage without woman's consent'
+BNS 97: title 'Kidnapping or' -> 'Kidnapping or abducting child under ten years of age with intent to steal from its person'
+BNS 102: title 'Culpable' -> 'Culpable homicide by causing death of person other than person whose death was intended'
+BNS 109: title 'Attempt to' -> 'Attempt to commit robbery or dacoity when armed with deadly weapon'
+BNS 131: title 'Punishment' -> 'Punishment for assault or criminal force otherwise than on grave provocation'
+BNS 140: title 'Kidnapping or' -> 'Kidnapping or abducting child under ten years of age with intent to steal from its person'
+BNS 150: title 'Concealing' -> 'Concealing with intent to facilitate design to wage war'
+BNS 162: title 'Abetment of' -> 'Abetment of assault by soldier, sailor or airman on his superior officer, when in execution of his office'
+BNS 163: title 'Abetment of' -> 'Abetment of assault by soldier, sailor or airman on his superior officer, when in execution of his office'
+BNS 164: title 'Harbouring' -> 'Harbouring deserter'
+BNS 166: title 'Abetment of' -> 'Abetment of act of insubordination by soldier, sailor or airman'
+BNS 176: title 'Illegal' -> 'Illegal purchase or bid for property offered for sale by authority of public servant'
+BNS 178: title 'Counterfeiting' -> 'Counterfeiting coin, Government stamps, currency-notes or bank-notes'
+BNS 193: title 'Liability of' -> 'Liability of owner, occupier, etc., of land on which an unlawful assembly or riot takes place'
+BNS 199: title 'Public servant' -> 'Public servant disobeying direction of law with intent to save person from punishment or property from forfeiture'
+BNS 200: title 'Punishment' -> 'Punishment for attempting to commit offences punishable with imprisonment for life or other imprisonment'
+BNS 201: title 'Public servant' -> 'Public servant disobeying law, with intent to cause injury to any person'
+BNS 202: title 'Public servant' -> 'Public servant concealing design to commit offence which it is his duty to prevent'
+BNS 203: title 'Public servant' -> 'Public servant concealing design to commit offence which it is his duty to prevent'
+BNS 210: title 'Omission to' -> 'Omission to produce document or electronic record to public servant by person legally bound to produce it'
+BNS 211: title 'Omission to' -> 'Omission to give notice or information to public servant by person legally bound to give it'
+BNS 222: title 'Omission to' -> 'Omission to assist public servant when bound by law to give assistance'
+BNS 229: title 'Punishment' -> 'Punishment for attempting to commit offences punishable with imprisonment for life or other imprisonment'
+BNS 230: title 'Giving or fabricating false evidence with intent to' -> 'Giving or fabricating false evidence with intent to procure conviction of offence punishable with imprisonment for life or imprisonment'
+BNS 231: title 'Giving or fabricating false evidence with intent to' -> 'Giving or fabricating false evidence with intent to procure conviction of offence punishable with imprisonment for life or imprisonment'
+BNS 238: title 'Causing' -> 'Causing disappearance of evidence of offence, or giving false information to screen offender'
+BNS 249: title 'Harbouring' -> 'Harbouring offender who has escaped from custody or whose apprehension has been ordered'
+BNS 253: title 'Harbouring' -> 'Harbouring offender who has escaped from custody or whose apprehension has been ordered'
+BNS 255: title 'Public servant' -> 'Public servant disobeying direction of law with intent to save person from punishment or property from forfeiture'
+BNS 262: title 'Resistance or' -> 'Resistance or obstruction to lawful apprehension or escape or rescue in cases not otherwise provided for'
+BNS 263: title 'Resistance or' -> 'Resistance or obstruction to lawful apprehension or escape or rescue in cases not otherwise provided for'
+BNS 269: cleaned margin/footer/OCR/heading noise from text
+BNS 277: title 'Sale of' -> 'Sale of drug as a different drug or preparation'
+BNS 292: title 'Punishment for' -> 'Punishment for public nuisance in cases not otherwise provided for'
+BNS 294: title 'Sale, etc., of' -> 'Sale, etc., of obscene books, etc'
+BNS 312: title 'Attempt to' -> 'Attempt to commit robbery or dacoity when armed with deadly weapon'
+BNS 323: title 'Dishonest or' -> 'Dishonest or fraudulent removal or concealment of property to prevent distribution among creditors'
+BNS 328: title 'Punishment for' -> 'Punishment for intentionally running vessel aground or ashore with intent to commit theft, etc'
+BNS 350: cleaned margin/footer/OCR/heading noise from text
+BNS 357: cleaned margin/footer/OCR/heading noise from text
+BNS 358: cleaned margin/footer/OCR/heading noise from text
+SPECIFIC_RELIEF_1963 4: cleaned margin/footer/OCR/heading noise from text
+SPECIFIC_RELIEF_1963 8: cleaned margin/footer/OCR/heading noise from text
+SPECIFIC_RELIEF_1963 9: cleaned margin/footer/OCR/heading noise from text
+SPECIFIC_RELIEF_1963 13: cleaned margin/footer/OCR/heading noise from text
+SPECIFIC_RELIEF_1963 14A: cleaned margin/footer/OCR/heading noise from text
+SPECIFIC_RELIEF_1963 24: cleaned margin/footer/OCR/heading noise from text
+SPECIFIC_RELIEF_1963 26: cleaned margin/footer/OCR/heading noise from text
+SPECIFIC_RELIEF_1963 30: cleaned margin/footer/OCR/heading noise from text
+SPECIFIC_RELIEF_1963 33: cleaned margin/footer/OCR/heading noise from text
+SPECIFIC_RELIEF_1963 35: cleaned margin/footer/OCR/heading noise from text
+SPECIFIC_RELIEF_1963 37: cleaned margin/footer/OCR/heading noise from text
+TPA_1882 55: cleaned margin/footer/OCR/heading noise from text
+TPA_1882 121: cleaned margin/footer/OCR/heading noise from text
+CONSUMER_2019 2: cleaned margin/footer/OCR/heading noise from text
+CONSUMER_2019 3: title 'Central' -> 'Central Consumer Protection Council'
+CONSUMER_2019 4: title 'Procedure for' -> 'Procedure for meetings of Central Council'
+CONSUMER_2019 5: cleaned margin/footer/OCR/heading noise from text
+CONSUMER_2019 5: title 'Objects of' -> 'Objects of Central Council'
+CONSUMER_2019 9: cleaned margin/footer/OCR/heading noise from text
+CONSUMER_2019 10: cleaned margin/footer/OCR/heading noise from text
+CONSUMER_2019 10: title 'Establishment of Central Consumer Protection' -> 'Establishment of Central Consumer Protection Authority'
+CONSUMER_2019 11: title 'Qualifications,' -> 'Qualifications, method of recruitment, etc., of Chief Commissioner and Commissioners'
+CONSUMER_2019 12: title 'Vacancy, etc.,' -> 'Vacancy, etc., not to invalidate proceedings of Central Authority'
+CONSUMER_2019 13: title 'Appointment' -> 'Appointment of officers, experts, professionals and other employees of Central Authority'
+CONSUMER_2019 14: title 'Procedure of' -> 'Procedure of Central Authority'
+CONSUMER_2019 15: cleaned margin/footer/OCR/heading noise from text
+CONSUMER_2019 15: title 'Investigation' -> 'Investigation Wing'
+CONSUMER_2019 18: cleaned margin/footer/OCR/heading noise from text
+CONSUMER_2019 19: title 'Power of' -> 'Power of Central Authority to issue directions and penalties against false or misleading advertisements'
+CONSUMER_2019 20: title 'Power of' -> 'Power of Central Authority to refer matter for investigation or to other Regulator'
+CONSUMER_2019 21: cleaned margin/footer/OCR/heading noise from text
+CONSUMER_2019 21: title 'Power of' -> 'Power of Central Authority to issue directions and penalties against false or misleading advertisements'
+CONSUMER_2019 22: cleaned margin/footer/OCR/heading noise from text
+CONSUMER_2019 23: title 'Designation' -> 'Designation of any statutory authority or body to function as Central Authority'
+CONSUMER_2019 24: title 'Appeal' -> 'Appeal against order of National Commission'
+CONSUMER_2019 25: title 'Grants by' -> 'Grants by Central Government'
+CONSUMER_2019 26: title 'Accounts and' -> 'Accounts and audit'
+CONSUMER_2019 27: cleaned margin/footer/OCR/heading noise from text
+CONSUMER_2019 27: title 'Furnishing of' -> 'Furnishing of annual reports, etc'
+CONSUMER_2019 28: cleaned margin/footer/OCR/heading noise from text
+CONSUMER_2019 28: title 'Establishment' -> 'Establishment of District Consumer Disputes Redressal Commission'
+CONSUMER_2019 29: title 'Qualifications,' -> 'Qualifications, etc., of President and members of District Commission'
+CONSUMER_2019 32: title 'Vacancy in office of member of District' -> 'Vacancy in office of member of District Commission'
+CONSUMER_2019 33: title 'Officers and other employees of District' -> 'Officers and other employees of District Commission'
+CONSUMER_2019 34: cleaned margin/footer/OCR/heading noise from text
+CONSUMER_2019 34: added 2021 Rules pecuniary jurisdiction note
+CONSUMER_2019 36: title 'Proceedings' -> 'Proceedings before District Commission'
+CONSUMER_2019 37: cleaned margin/footer/OCR/heading noise from text
+CONSUMER_2019 37: title 'Reference to' -> 'Reference to mediation'
+CONSUMER_2019 38: cleaned margin/footer/OCR/heading noise from text
+CONSUMER_2019 39: cleaned margin/footer/OCR/heading noise from text
+CONSUMER_2019 40: title 'Review by' -> 'Review by District Commission in certain cases'
+CONSUMER_2019 41: title 'Appeal' -> 'Appeal against order of District Commission'
+CONSUMER_2019 42: cleaned margin/footer/OCR/heading noise from text
+CONSUMER_2019 42: title 'Establishment' -> 'Establishment of State Consumer Disputes Redressal Commission'
+CONSUMER_2019 43: title 'Qualifications,' -> 'Qualifications, etc., of President and members of District Commission'
+CONSUMER_2019 47: cleaned margin/footer/OCR/heading noise from text
+CONSUMER_2019 48: title 'Transfer of' -> 'Transfer of cases'
+CONSUMER_2019 50: title 'Review by' -> 'Review by State Commission in certain cases'
+CONSUMER_2019 51: cleaned margin/footer/OCR/heading noise from text
+CONSUMER_2019 51: title 'Appeal to' -> 'Appeal to National Commission'
+CONSUMER_2019 53: title 'Establishment of National Consumer Disputes' -> 'Establishment of National Consumer Disputes Redressal Commission'
+CONSUMER_2019 55: cleaned margin/footer/OCR/heading noise from text
+CONSUMER_2019 55: title 'Qualifications,' -> 'Qualifications, etc., of President and members of National Commission'
+CONSUMER_2019 56: title 'Transitional' -> 'Transitional provision'
+CONSUMER_2019 57: title 'Other officers' -> 'Other officers and employees of National Commission'
+CONSUMER_2019 58: title 'Jurisdiction of' -> 'Jurisdiction of State Commission'
+CONSUMER_2019 59: cleaned margin/footer/OCR/heading noise from text
+CONSUMER_2019 63: title 'Vacancy in office of President of National' -> 'Vacancy in office of President of National Commission'
+CONSUMER_2019 64: title 'Vacancies or defects in appointment not to' -> 'Vacancies or defects in appointment not to invalidate orders'
+CONSUMER_2019 65: cleaned margin/footer/OCR/heading noise from text
+CONSUMER_2019 66: title 'Experts to' -> 'Experts to assist National Commission or State Commission'
+CONSUMER_2019 68: title 'Finality of' -> 'Finality of orders'
+CONSUMER_2019 69: title 'Limitation' -> 'Limitation period'
+CONSUMER_2019 70: cleaned margin/footer/OCR/heading noise from text
+CONSUMER_2019 70: title 'Administrative' -> 'Administrative control'
+CONSUMER_2019 71: title 'Enforcement of orders of District Commission,' -> 'Enforcement of orders of District Commission, State Commission and National Commission'
+CONSUMER_2019 73: cleaned margin/footer/OCR/heading noise from text
+CONSUMER_2019 74: title 'Establishment' -> 'Establishment of District Consumer Disputes Redressal Commission'
+CONSUMER_2019 75: title 'Empanelment' -> 'Empanelment of mediators'
+CONSUMER_2019 76: title 'Nomination of' -> 'Nomination of mediators from panel'
+CONSUMER_2019 77: title 'Duty of' -> 'Duty of mediator to disclose certain facts'
+CONSUMER_2019 78: cleaned margin/footer/OCR/heading noise from text
+CONSUMER_2019 78: title 'Replacement' -> 'Replacement of mediator in certain cases'
+CONSUMER_2019 81: cleaned margin/footer/OCR/heading noise from text
+CONSUMER_2019 84: cleaned margin/footer/OCR/heading noise from text
+CONSUMER_2019 85: title 'Liability of' -> 'Liability of product service provider'
+CONSUMER_2019 86: title 'Liability of' -> 'Liability of product manufacturer'
+CONSUMER_2019 87: cleaned margin/footer/OCR/heading noise from text
+CONSUMER_2019 87: title 'Exceptions to' -> 'Exceptions to product liability action'
+CONSUMER_2019 90: title 'Punishment for manufacturing for sale or' -> 'Punishment for manufacturing for sale or storing, selling or distributing or importing products containing adulterant'
+CONSUMER_2019 91: cleaned margin/footer/OCR/heading noise from text
+CONSUMER_2019 91: title 'Punishment for manufacturing for sale or for' -> 'Punishment for manufacturing for sale or for storing or selling or distributing or importing spurious goods'
+CONSUMER_2019 92: title 'Cognizance of' -> 'Cognizance of offence by court'
+CONSUMER_2019 93: cleaned margin/footer/OCR/heading noise from text
+CONSUMER_2019 93: title 'Vexatious' -> 'Vexatious search'
+CONSUMER_2019 94: title 'Measures to' -> 'Measures to prevent unfair trade practices in e-commerce, direct selling, etc'
+CONSUMER_2019 95: title 'Presidents,' -> 'Presidents, members, Chief Commissioner, Commissioner and certain officers to be public servants'
+CONSUMER_2019 96: cleaned margin/footer/OCR/heading noise from text
+CONSUMER_2019 96: title 'Compounding' -> 'Compounding of offences'
+CONSUMER_2019 101: cleaned margin/footer/OCR/heading noise from text
+CONSUMER_2019 102: cleaned margin/footer/OCR/heading noise from text
+CONSUMER_2019 103: cleaned margin/footer/OCR/heading noise from text
+CONSUMER_2019 103: title 'Power of' -> 'Power of National Commission to make regulations'
+CONSUMER_2019 104: title 'Power of Central Authority to make' -> 'Power of Central Authority to make regulations'
+CONSUMER_2019 105: title 'Rules and regulations to be laid before each House of' -> 'Rules and regulations to be laid before each House of Parliament'
+CONSUMER_2019 107: cleaned margin/footer/OCR/heading noise from text
+HMA_1955 4: cleaned margin/footer/OCR/heading noise from text
+HMA_1955 8: cleaned margin/footer/OCR/heading noise from text
+HMA_1955 10: cleaned margin/footer/OCR/heading noise from text
+HMA_1955 18: cleaned margin/footer/OCR/heading noise from text
+HMA_1955 28A: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 1: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 1: title 'T he Special Marriage (Amendment) Act, 1963  ( 32 of 1963 ) .' -> 'Short title, extent and commencement'
+SMA_1954 2: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 2: title 'T he  Foreign Marriage Act, 1969  ( 33 of 1969 ) .' -> 'Definitions'
+SMA_1954 3: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 3: title 'T he Special Marriage (Amendment) Act, 1970 ( 29 of 1970 ) .' -> 'Marriage Officers'
+SMA_1954 4: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 4: title 'The M arriage  L a ws (Amendment) Act,  1 976  ( 68 of 1976 ) .' -> 'Conditions relating to solemnization of special marriages'
+SMA_1954 5: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 5: title 'The Delegated Legislation Provisions (Amendment) Act , 1983  ( 20 of 1983 ) .' -> 'Notice of intended marriage'
+SMA_1954 6: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 6: title 'The M arriage  L a ws (Amendment) Act,  1999 ( 39 of 1999 ) .' -> 'Marriage Notice Book and publication'
+SMA_1954 7: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 7: title 'The Marriage Laws (Amendment) Act, 2001  ( 49 of 2001 ) .' -> 'Objection to marriage'
+SMA_1954 8: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 8: title 'The Marriage Laws (Amendment) Act, 200 3 ( 50 of 2003 ) .' -> 'Procedure on receipt of objection'
+SMA_1954 9: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 9: title 'T he Personal Laws (Amendment) Act, 2019  ( 6 of 2019 ) .' -> 'Powers of Marriage Officers in respect of inquiries'
+SMA_1954 10: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 10: title 'T he Jammu and Kashmir Reorganisation Act, 2019  ( 34 of 2019 ).' -> 'Procedure on receipt of objection by Marriage Officer abroad'
+SMA_1954 11: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 11: title 'Declaration by parties and witnesses.' -> 'Declaration by parties and witnesses'
+SMA_1954 12: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 12: title 'Place and form of solemnization.' -> 'Place and form of solemnization'
+SMA_1954 13: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 13: title 'Certificate of marriage.' -> 'Certificate of marriage'
+SMA_1954 14: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 14: title 'New notice when marriage n ot solemnized within three months.' -> 'New notice when marriage not solemnized within three months'
+SMA_1954 15: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 15: title 'Registration of marriages celebrated in other forms.' -> 'Registration of marriages celebrated in other forms'
+SMA_1954 16: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 16: title 'Procedure for registration.' -> 'Procedure for registration'
+SMA_1954 17: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 17: title 'Appeals from orders under section 16.' -> 'Appeals from orders under section 16'
+SMA_1954 18: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 18: title 'Effect of registration  of marriage under this Chapter.' -> 'Effect of registration of marriage under this Chapter'
+SMA_1954 19: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 19: title 'Effect of marriage on member of undivided family.' -> 'Effect of marriage on member of undivided family'
+SMA_1954 20: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 20: title 'Rights and disabilities not affected by Act.' -> 'Rights and disabilities not affected by Act'
+SMA_1954 21: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 21: title 'Succession to property of parties married under Act.' -> 'Succession to property of parties married under Act'
+SMA_1954 21A: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 21A: title 'Special  provision in certain cases.' -> 'Special provision in certain cases'
+SMA_1954 22: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 22: title 'Restitution of conjugal rights .' -> 'Restitution of conjugal rights'
+SMA_1954 23: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 23: title 'Judicial separation .' -> 'Judicial separation'
+SMA_1954 24: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 24: title 'Void marriages.' -> 'Void marriages'
+SMA_1954 25: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 25: title 'Voidable marriages.' -> 'Voidable marriages'
+SMA_1954 26: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 26: title 'Legitimacy of children of void and voidable marriages.' -> 'Legitimacy of children of void and voidable marriages'
+SMA_1954 27: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 27: title 'Divorce.' -> 'Divorce'
+SMA_1954 27A: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 27A: title 'Alternative relief in divorce proceedings.' -> 'Alternative relief in divorce proceedings'
+SMA_1954 28: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 28: title 'Divorce by mutual consent.' -> 'Divorce by mutual consent'
+SMA_1954 29: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 29: title 'Restriction on petitions for divorce during first one year after marriage.' -> 'Restriction on petitions for divorce during first one year after marriage'
+SMA_1954 30: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 30: title 'Re - marriage of divorced persons.' -> 'Re-marriage of divorced persons'
+SMA_1954 31: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 31: title 'Court to which petition should be made.' -> 'Court to which petition should be made'
+SMA_1954 32: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 32: title 'Contents and verification of petitions.' -> 'Contents and verification of petitions'
+SMA_1954 33: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 33: title 'Proceedings to be in camera  and may not be printed or published.' -> 'Proceedin gs to be in camera and may not be printed or published'
+SMA_1954 34: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 34: title 'Duty of court in passing decrees.' -> 'Duty of court in passing decrees'
+SMA_1954 35: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 35: title 'Relief for respondent in divorce and other proceedings.' -> 'Relief for respondent in divorce and other proceedings'
+SMA_1954 36: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 36: title 'Alimony pendente lite.' -> 'Alimony pendente lite'
+SMA_1954 37: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 37: title 'Permanent alimony and maintenance.' -> 'Permanent alimony and maintenance'
+SMA_1954 38: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 38: title 'Custody of children.' -> 'Custody of children'
+SMA_1954 39: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 39: title 'Appeals from decrees and orders.' -> 'Appeals from decrees and orders'
+SMA_1954 39A: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 39A: title 'Enforcement of decrees and orders.' -> 'Enforcement of decrees and orders'
+SMA_1954 40: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 40: title 'Application of Act 5 of 1908.' -> 'Application of Act 5 of 1908'
+SMA_1954 40A: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 40A: title 'Power to transfer petitions in certain cases.' -> 'Power to transfer petitions in certain cases'
+SMA_1954 40B: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 40B: title 'Special provisions relating to trial and disposal of petitions under the Act.' -> 'Special provisions relating to trial and disposal of petitions under the Act'
+SMA_1954 40C: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 40C: title 'Documentary evidence.' -> 'Documentary evidence'
+SMA_1954 41: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 41: title 'Power of High Court to make rules regulating procedure.' -> 'Power of High Court to make rules regulating procedure'
+SMA_1954 42: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 42: title 'Saving.' -> 'Saving'
+SMA_1954 43: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 43: title 'Penalty on married person marrying again under this Act.' -> 'Penalty on married person marrying again under this Act'
+SMA_1954 44: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 44: title 'Punishment of bigamy.' -> 'Punishment of bigamy'
+SMA_1954 45: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 45: title 'Penalty for signing false declaration or certificate.' -> 'Penalty for signing false declaration or certificate'
+SMA_1954 46: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 46: title 'Penalty for wrongful action of Marriage Officer.' -> 'Penalty for wrongful action of Marriage Officer'
+SMA_1954 47: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 47: title 'Marriage Certificate Book to be open to inspection.' -> 'Marriage Certificate Book to be open to inspection'
+SMA_1954 48: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 48: title 'Transmission of copies of entries in marriage records.' -> 'Transmission of copies of entries in marriage records'
+SMA_1954 49: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 49: title 'Correction of errors.' -> 'Correction of errors'
+SMA_1954 50: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 50: title 'Power to make rules.' -> 'Power to make rules'
+SMA_1954 51: cleaned margin/footer/OCR/heading noise from text
+SMA_1954 51: title 'Repeals and s avings.' -> 'Repeals and savings'
+SMA_1954 SCH1: cleaned margin/footer/OCR/heading noise from text

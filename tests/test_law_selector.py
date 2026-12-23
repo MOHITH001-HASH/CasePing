@@ -144,6 +144,31 @@ class TestLawSelector(unittest.TestCase):
         self.assertEqual(acts, {"IPC"})
         self.assertTrue(any("not covered by the loaded civil statutes" in r.lower() for r in res.review_reasons))
 
+    def test_external_unloaded_law_notices_and_transition_date_question(self) -> None:
+        kolkata_res = select_laws_for_case(
+            CaseExtraction(
+                summary="Kolkata shop lease termination",
+                law_domains=["civil"],
+                civil_domains=["property"],
+                event_date="2025-04-05",
+            ),
+            case_text="In Kolkata, landlord let out a shop on a month-to-month lease and served a notice to quit.",
+        )
+        tpa_plan = next(p for p in kolkata_res.selected_acts if p.act == "TPA_1882")
+        self.assertTrue(any("West Bengal Premises Tenancy Act" in w for w in tpa_plan.warnings))
+
+        span_res = select_laws_for_case(
+            CaseExtraction(
+                summary="Continuing breach of trust",
+                law_domains=["criminal"],
+                offence_date_start="2024-06-10",
+                offence_date_end="2024-07-25",
+            ),
+            case_text="Between 10 June 2024 and 25 July 2024, manager sold wheat bags dishonestly.",
+        )
+        self.assertTrue(span_res.needs_human_review)
+        self.assertTrue(any("exact date(s)" in q for q in span_res.missing_info_questions))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,8 @@
+{
+  "case_id": "unseen_03_bns_forgery_marksheet",
+  "domain": "criminal",
+  "split": "unseen",
+  "expected_act": "BNS",
+  "expected_sections": ["336", "340"],
+  "text": "On 19 August 2024 in Chandigarh, job applicant Gaurav Sharma fabricated a fake engineering degree certificate on his home computer with a forged registrar signature and submitted it to SecureTech Pvt. Ltd. to obtain employment as a senior engineer."
+}

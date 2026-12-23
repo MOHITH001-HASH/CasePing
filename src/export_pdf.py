@@ -43,6 +43,10 @@ def _strip_illustrations(text: str) -> str:
     return re.sub(r"\n{3,}", "\n\n", cleaned).strip()
 
 
+def _clean_lead_in(text: str) -> str:
+    return re.sub(r"\s*\n\s*", " ", text).strip()
+
+
 def extract_relevant_excerpt(
     section_text: str,
     relevant_subsection: str = "",
@@ -50,42 +54,59 @@ def extract_relevant_excerpt(
     include_illustrations: bool = False,
 ) -> str:
     """
-    Extract only the relevant sub-section (e.g. '351(3)', '5', '2(c)', '309(6)', '13(1)(ia)')
-    BEFORE stripping illustrations so later sub-sections are never truncated away.
+    Extract the cited sub-section/clause with its FULL lead-in
+    (e.g. '351(3)', '5', '305(a)', '309(6)', '13(1)(ia)', '16(c)', '35(1)(a)'),
+    splitting ONLY on line-start boundaries so mid-sentence references like
+    'sub-section (1) of section 122' never truncate the text.
     """
     raw = section_text.strip()
     sub_num: str | None = None
+    clauses: list[str] = []
+
     if relevant_subsection:
         m_paren = re.search(r"\((\d+[A-Z]?)\)", relevant_subsection)
         if m_paren:
             sub_num = m_paren.group(1)
-        else:
-            # Handle bare sub-section forms like '5', '2(c)', or '3(5)'
-            m_bare = re.match(r"^\s*(\d+[A-Z]?)(?:\([a-z]+\))?\s*$", relevant_subsection, re.IGNORECASE)
-            if m_bare:
-                sub_num = m_bare.group(1)
+        elif re.match(r"^\s*(\d+[A-Z]?)\s*$", relevant_subsection, re.IGNORECASE):
+            sub_num = relevant_subsection.strip()
+        clauses = list(dict.fromkeys(re.findall(r"\(([a-z]{1,3})\)", relevant_subsection)))
 
     excerpt = raw
     if sub_num:
-        pattern = re.compile(
-            rf"(?ms)(?:^|\n|\s|—|–)(?P<blk>\({re.escape(sub_num)}\)\s+.*?)(?=(?:\n|\s)\(\d+[A-Z]?\)\s+|\Z)"
+        sub_start = re.compile(
+            rf"(?ms)(?:^|\n)[ \t]*(?:\d+[A-Z]?\.\s*(?:[^\n]{{0,120}}?[—–-]\s*)?)?(?:\d+\[)?(?P<blk>\({re.escape(sub_num)}\)\s+.*?)(?=\n[ \t]*(?:\d+\[)?\(\d+[A-Z]?\)\s+|\Z)"
         )
-        match = pattern.search(raw)
+        match = sub_start.search(raw)
         if match:
             excerpt = match.group("blk").strip()
-            m_clause = re.search(r"\(([a-z]{1,3})\)", relevant_subsection)
-            if m_clause and len(excerpt) > 900:
-                cl = m_clause.group(1)
-                cl_match = re.search(
-                    rf"(?ms)(?:^|\n|\s)\({re.escape(cl)}\)\s+.*?(?=(?:\n|\s)\([a-z]{{1,3}}\)\s+|\n\s*Explanation|\Z)",
-                    excerpt,
+
+    # Narrow to cited letter/roman clause(s) while ALWAYS preserving the full lead-in
+    if clauses:
+        first_cl = re.search(r"(?m)^[ \t]*(?:\d+\[)?\([a-z]{1,3}\)\s+", excerpt)
+        if first_cl:
+            lead_in = _clean_lead_in(excerpt[: first_cl.start()])
+            extracted_clauses: list[str] = []
+            for cl in clauses:
+                # If single letter clause contains nested roman sub-clauses (e.g. 35(1)(a) -> (i), (ii)),
+                # stop only at the next letter clause (not nested (i)/(ii)/(iii)/(iv)/(v)), unless cl itself is roman.
+                is_roman = cl in {"i", "ii", "iii", "iv", "v", "vi", "vii", "ia", "ib", "ic", "iia", "iiia"}
+                stop_pat = (
+                    r"\([a-z]{1,3}\)"
+                    if is_roman
+                    else r"\((?!i+\)|iv\)|v\)|vi+\))[a-z]{1,3}\)"
                 )
+                cl_re = re.compile(
+                    rf"(?ms)^[ \t]*(?:\d+\[)?\({re.escape(cl)}\)\s+.*?(?=\n[ \t]*(?:\d+\[)?{stop_pat}\s+|\n[ \t]*(?:Explanation|Provided)\b|\Z)"
+                )
+                cl_match = cl_re.search(excerpt[first_cl.start() :])
                 if cl_match:
-                    head_line = excerpt.split("(i)")[0].splitlines()[0].strip()
-                    excerpt = f"{head_line}\n{cl_match.group(0).strip()}"
+                    extracted_clauses.append(cl_match.group(0).strip())
+            if extracted_clauses:
+                joined = "\n".join(part for part in [lead_in, *extracted_clauses] if part)
+                excerpt = joined
 
     final_text = excerpt if include_illustrations else _strip_illustrations(excerpt)
-    return re.sub(r"(?<!\n)\n(?!\n|\(\d+\)|\([a-z]+\)|Explanation|Provided)", " ", final_text).strip()
+    return re.sub(r"(?<!\n)\n(?!\n|\(\d+|\([a-z]+|\d+\[\(|Explanation|Provided)", " ", final_text).strip()
 
 
 def _safe_latin1(text: str) -> str:
@@ -148,6 +169,8 @@ def render_case_note_markdown(
     )
     for plan in note.law_selection.selected_acts:
         lines.append(f"- **{plan.act} ({plan.module}):** {plan.reason}")
+        for w in plan.warnings:
+            lines.append(f"  - **Coverage / Notice:** {w}")
     for r in note.law_selection.review_reasons:
         lines.append(f"- **Review Flag:** {r}")
     if note.law_selection.missing_info_questions:
@@ -181,7 +204,7 @@ def render_case_note_markdown(
             lines.append(
                 f"#### {sec.act} Section {sec.section}{sub_label} — {sec.title} [{sec.status.upper()}]"
             )
-            if sec.supporting_quote:
+            if sec.supporting_quote and (sec.quote_verified or sec.status != "background"):
                 lines.append(
                     f'- **Supporting Quote ({"verified" if sec.quote_verified else "unverified"}):** "{sec.supporting_quote}"'
                 )
@@ -322,6 +345,8 @@ def export_case_note_pdf(
     )
     for plan in note.law_selection.selected_acts:
         _pdf_block(pdf, 5, f"- {plan.act} ({plan.module}): {plan.reason}", is_unicode=is_unicode)
+        for w in plan.warnings:
+            _pdf_block(pdf, 4.8, f"  Note: {w}", is_unicode=is_unicode)
     for reason in note.law_selection.review_reasons:
         _pdf_block(pdf, 5, f"- Review Flag: {reason}", is_unicode=is_unicode)
     for q in note.law_selection.missing_info_questions:
@@ -360,7 +385,7 @@ def export_case_note_pdf(
                 is_unicode=is_unicode,
             )
             pdf.set_font(font_family, "", 9.5)
-            if sec.supporting_quote:
+            if sec.supporting_quote and (sec.quote_verified or sec.status != "background"):
                 q_flag = "VERIFIED" if sec.quote_verified else "UNVERIFIED"
                 _pdf_block(
                     pdf,

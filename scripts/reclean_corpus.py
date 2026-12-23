@@ -14,7 +14,62 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CORPUS_PATH = ROOT / "data" / "sections_all_8_acts.jsonl"
 BNS_TXT_PATH = ROOT / "data" / "criminal" / "bns_2023.txt"
+CONS_TXT_PATH = ROOT / "data" / "civil" / "consumer_protection_2019.txt"
 LOG_PATH = ROOT / "data" / "cleaning_log_v2.txt"
+
+CONSUMER_34_CURRENCY_NOTE = (
+    "DATA CURRENCY NOTE: Section 34(1) of the 2019 Gazette text states Rs. 1 crore, "
+    "but under the Consumer Protection (Jurisdiction of the District Commission, the State Commission "
+    "and the National Commission) Rules, 2021 (notified 30 Dec 2021), District Commission pecuniary "
+    "jurisdiction was revised to value of goods/services paid as consideration not exceeding Rs. 50 lakh."
+)
+
+_SMA_OCR_REPLACEMENTS: tuple[tuple[str, str], ...] = (
+    ("T he ", "The "),
+    ("Su bject", "Subject"),
+    ("lit e", "lite"),
+    ("I t ", "It "),
+    ("I n ", "In "),
+    ("I ndia", "India"),
+    ("Marri age", "Marriage"),
+    ("Pow ers", "Powers"),
+    ("sect ion", "section"),
+    ("L a ws", "Laws"),
+    ("s avings", "savings"),
+    ("Procee dings", "Proceedings"),
+    ("procee dings", "proceedings"),
+    ("inspecti on", "inspection"),
+    ("with in", "within"),
+    ("P art", "Part"),
+    ("Spe cial", "Special"),
+    ("S ubs.", "Subs."),
+    ("S o ", "So "),
+    ("bet ween", "between"),
+    ("ent er", "enter"),
+    ("hav ing", "having"),
+    ("int erim", "interim"),
+    ("m ade", "made"),
+    ("fr om", "from"),
+    ("f or ", "for "),
+    ("a nd ", "and "),
+    ("o f ", "of "),
+    ("b y ", "by "),
+    ("i n ", "in "),
+    ("i t ", "it "),
+    ("h er ", "her "),
+    ("h is ", "his "),
+    ("o ne ", "one "),
+    ("a t ", "at "),
+    ("a n ", "an "),
+    ("n ot ", "not "),
+    ("Re - marriage", "Re-marriage"),
+    (" . ―", ".—"),
+    (". ―", ".—"),
+    (" .―", ".—"),
+    (" , ", ", "),
+    ("( ", "("),
+    (" )", ")"),
+)
 
 _FOOTER_LINE_RE = re.compile(
     r"^(?:\d{1,3}|Sec\.\s*\d+\]|THE\s+GAZETTE\s+OF\s+INDIA.*|\[Part\s+II.*|_+|"
@@ -58,6 +113,7 @@ _BNS_TITLE_OVERRIDES: dict[str, str] = {
     "105": "Punishment for culpable homicide not amounting to murder",
     "107": "Abetment of suicide of child or person of unsound mind",
     "108": "Abetment of suicide",
+    "85": "Husband or relative of husband of a woman subjecting her to cruelty",
     "115": "Voluntarily causing hurt",
     "117": "Voluntarily causing grievous hurt",
     "119": "Voluntarily causing hurt or grievous hurt to extort property, or to constrain to an illegal act",
@@ -196,12 +252,53 @@ def _strip_margin_blocks_from_text(text: str, raw_blocks: list[list[str]]) -> tu
     return "\n".join(new_lines), changed
 
 
-def _clean_record_text(rec: dict, raw_blocks: list[list[str]]) -> tuple[str, bool]:
+_TRUNCATED_SINGLE_WORDS = {
+    "Criminal",
+    "Sexual",
+    "Culpable",
+    "Causing",
+    "Concealing",
+    "Abetment",
+    "Punishment",
+    "Central",
+    "Proceedings",
+    "Designation",
+    "Appeal",
+    "Establishment",
+    "Appointment",
+    "Investigation",
+    "Communication",
+    "Harbouring",
+    "Preparation",
+    "Counterfeiting",
+    "Resistance",
+    "Sale",
+    "Illegal",
+    "Wearing",
+    "Public servant",
+}
+
+
+def _is_trailing_all_caps_heading(line: str) -> bool:
+    s = line.strip()
+    if len(s) < 6:
+        return False
+    if "SCHEDULE" in s and len(s) <= 20:
+        return False
+    if not any(c.isalpha() for c in s):
+        return False
+    # Handle OCR-spaced uppercase headings like 'R ESTITUTION OF CONJUGAL RIGHTS'
+    return s == s.upper() and not s.endswith((";", "—", "–"))
+
+
+def _clean_record_text(rec: dict, bns_blocks: list[list[str]], cons_blocks: list[list[str]]) -> tuple[str, bool]:
     text = rec["text"]
     orig = text
 
-    if rec["act"] == "BNS" and raw_blocks:
-        text, _ = _strip_margin_blocks_from_text(text, raw_blocks)
+    if rec["act"] == "BNS" and bns_blocks:
+        text, _ = _strip_margin_blocks_from_text(text, bns_blocks)
+    elif rec["act"] == "CONSUMER_2019" and cons_blocks:
+        text, _ = _strip_margin_blocks_from_text(text, cons_blocks)
 
     kept: list[str] = []
     skip_presidency_cont = False
@@ -217,6 +314,8 @@ def _clean_record_text(rec: dict, raw_blocks: list[list[str]]) -> tuple[str, boo
             skip_presidency_cont = False
         if _FOOTER_LINE_RE.match(s):
             continue
+        if re.match(r"^\d{1,2}-\d{1,2}-\d{4}\)\.?$", s):
+            continue
         if _FOOTNOTE_LINE_RE.match(s):
             if "As to suits by minors" in s:
                 skip_presidency_cont = True
@@ -225,11 +324,27 @@ def _clean_record_text(rec: dict, raw_blocks: list[list[str]]) -> tuple[str, boo
             continue
         if re.match(r"^Of\s{1,3}[a-z].*property$", s) and rec["act"] == "BNS":
             continue
-        # Remove inline trailing single-line margin labels stuck on the end of a sentence (e.g. 'Criminal force. Assault.' / 'Forgery.')
+        # Remove inline trailing single-line margin labels stuck on the end of a sentence
         ln = re.sub(r"\s+(?:Criminal\s+force\.\s*Assault\.|Assault\.|Forgery\.)$", "", ln)
         kept.append(ln)
 
+    # Strip trailing ALL-CAPS chapter/part headings and printer footers across all 8 Acts
+    while kept:
+        last = kept[-1].strip()
+        if not last:
+            kept.pop()
+            continue
+        if _is_trailing_all_caps_heading(last):
+            kept.pop()
+            continue
+        break
+
     cleaned = "\n".join(kept)
+
+    if rec["act"] == "SMA_1954":
+        for src, dst in _SMA_OCR_REPLACEMENTS:
+            cleaned = cleaned.replace(src, dst)
+        cleaned = re.sub(r"[ \t]{2,}", " ", cleaned)
 
     # Clean IndiaCode inline superscript footnote markers in Contract Act s. 17
     if rec["act"] == "CONTRACT_1872" and rec["section"] == "17":
@@ -245,14 +360,51 @@ def _clean_record_text(rec: dict, raw_blocks: list[list[str]]) -> tuple[str, boo
     return cleaned, (cleaned != orig)
 
 
+def _is_truncated_title(title: str) -> bool:
+    t = title.strip()
+    if not t:
+        return False
+    tl = t.lower()
+    if tl.endswith((" of", " or", " in", " as", " to", " by", " for", " and", " the", " a", ",")):
+        return True
+    return t in _TRUNCATED_SINGLE_WORDS
+
+
+def _resolve_truncated_title(old_title: str, rec_text: str, titles_by_word: dict[str, list[str]]) -> str | None:
+    first_word = old_title.split()[0].lower()
+    prefix = old_title.lower().rstrip(".,")
+    candidates = list(
+        dict.fromkeys(
+            cand
+            for cand in titles_by_word.get(first_word, [])
+            if cand.lower().startswith(prefix) and len(cand) > len(old_title)
+        )
+    )
+    if not candidates:
+        return None
+    if len(candidates) == 1:
+        return candidates[0]
+    if not _is_truncated_title(old_title):
+        return None
+    body_words = set(re.findall(r"[a-z]{3,}", rec_text[:550].lower()))
+    return max(candidates, key=lambda c: len(set(re.findall(r"[a-z]{3,}", c.lower())) & body_words))
+
+
 def main() -> None:
     bns_txt = BNS_TXT_PATH.read_text(encoding="utf-8")
-    extracted_titles, raw_blocks = _extract_bns_margin_phrases(bns_txt)
+    bns_titles, bns_blocks = _extract_bns_margin_phrases(bns_txt)
+    cons_txt = CONS_TXT_PATH.read_text(encoding="utf-8")
+    cons_titles, cons_blocks = _extract_bns_margin_phrases(cons_txt)
 
-    titles_by_word: dict[str, list[str]] = {}
-    for t in extracted_titles:
-        first_word = t.split()[0].lower() if t.split() else ""
-        titles_by_word.setdefault(first_word, []).append(t)
+    bns_by_word: dict[str, list[str]] = {}
+    for t in bns_titles:
+        if t.split():
+            bns_by_word.setdefault(t.split()[0].lower(), []).append(t)
+
+    cons_by_word: dict[str, list[str]] = {}
+    for t in cons_titles:
+        if t.split():
+            cons_by_word.setdefault(t.split()[0].lower(), []).append(t)
 
     records = [json.loads(line) for line in CORPUS_PATH.read_text(encoding="utf-8").splitlines() if line.strip()]
     logs: list[str] = []
@@ -261,10 +413,10 @@ def main() -> None:
         act = rec["act"]
         sec = rec["section"]
 
-        new_text, text_changed = _clean_record_text(rec, raw_blocks)
+        new_text, text_changed = _clean_record_text(rec, bns_blocks, cons_blocks)
         if text_changed:
             rec["text"] = new_text
-            logs.append(f"{act} {sec}: cleaned margin/footer/footnote noise from text")
+            logs.append(f"{act} {sec}: cleaned margin/footer/OCR/heading noise from text")
 
         if act == "BNS":
             old_title = (rec.get("title") or "").strip()
@@ -274,17 +426,28 @@ def main() -> None:
                     rec["title"] = new_title
                     logs.append(f"BNS {sec}: title '{old_title}' -> '{new_title}'")
             elif old_title:
-                first_word = old_title.split()[0].lower()
-                candidates = [
-                    cand
-                    for cand in titles_by_word.get(first_word, [])
-                    if cand.lower().startswith(old_title.lower().rstrip(".,"))
-                    and len(cand) > len(old_title)
-                ]
-                unique_cands = list(dict.fromkeys(candidates))
-                if len(unique_cands) == 1:
-                    rec["title"] = unique_cands[0]
-                    logs.append(f"BNS {sec}: title '{old_title}' -> '{unique_cands[0]}'")
+                resolved = _resolve_truncated_title(old_title, rec["text"], bns_by_word)
+                if resolved and resolved != old_title:
+                    rec["title"] = resolved
+                    logs.append(f"BNS {sec}: title '{old_title}' -> '{resolved}'")
+        elif act == "CONSUMER_2019":
+            old_title = (rec.get("title") or "").strip()
+            if old_title:
+                resolved = _resolve_truncated_title(old_title, rec["text"], cons_by_word)
+                if resolved and resolved != old_title:
+                    rec["title"] = resolved
+                    logs.append(f"CONSUMER_2019 {sec}: title '{old_title}' -> '{resolved}'")
+            if sec == "34" and rec.get("status_note") != CONSUMER_34_CURRENCY_NOTE:
+                rec["status_note"] = CONSUMER_34_CURRENCY_NOTE
+                logs.append("CONSUMER_2019 34: added 2021 Rules pecuniary jurisdiction note")
+        elif act == "SMA_1954":
+            old_title = (rec.get("title") or "").strip()
+            m_hdr = re.match(r"^\s*\d+[A-Z]?\.\s*(.+?)\s*\.\s*[―—-]", rec["text"])
+            if m_hdr:
+                new_title = re.sub(r"\s+", " ", m_hdr.group(1)).strip()
+                if new_title and new_title != old_title:
+                    rec["title"] = new_title
+                    logs.append(f"SMA_1954 {sec}: title '{old_title}' -> '{new_title}'")
         elif act == "SPECIFIC_RELIEF_1963" and sec in _SRA_TITLE_OVERRIDES:
             old_title = (rec.get("title") or "").strip()
             new_title = _SRA_TITLE_OVERRIDES[sec]

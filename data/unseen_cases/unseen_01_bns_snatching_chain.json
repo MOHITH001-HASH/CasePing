@@ -1,0 +1,8 @@
+{
+  "case_id": "unseen_01_bns_snatching_chain",
+  "domain": "criminal",
+  "split": "unseen",
+  "expected_act": "BNS",
+  "expected_sections": ["304"],
+  "text": "On 22 November 2024 at 6:40 PM near Dadar railway station in Mumbai, two men on a motorcycle rode past complainant Kavitha Nair and suddenly yanked her gold chain weighing 20 grams from her neck before speeding away. No weapon was shown and Kavitha did not suffer any injury."
+}
