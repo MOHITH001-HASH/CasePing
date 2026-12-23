@@ -32,7 +32,7 @@ def _ingest_act_sections(
     stored_count = store.upsert_sections(sections)
     chunks = chunk_sections(sections, max_chunk_chars=settings.max_chunk_chars)
     bm25 = BM25Index(chunks)
-    bm25_path = settings.processed_dir / f"bm25_{act.lower()}.pkl"
+    bm25_path = settings.processed_dir / f"bm25_{act.lower()}.json"
     bm25.save(bm25_path)
 
     if write_jsonl:

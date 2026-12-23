@@ -43,11 +43,8 @@ def main() -> None:
         case_id = args.case.stem
         case_text = args.case.read_text(encoding="utf-8")
 
-    store = SQLiteLawStore(settings.sqlite_path)
-    bm25_indexes: dict[str, BM25Index] = {}
-    for pkl_path in settings.processed_dir.glob("bm25_*.pkl"):
-        act_name = pkl_path.stem.replace("bm25_", "").upper()
-        bm25_indexes[act_name] = BM25Index.load(pkl_path)
+    store = SQLiteLawStore(settings.sqlite_path, preload=True)
+    bm25_indexes = BM25Index.discover_indexes(settings.processed_dir)
 
     vector_store = None
     if not args.no_vectors:

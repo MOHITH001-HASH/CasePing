@@ -9,17 +9,20 @@ from src.categories import IPC_STATUS_NOTES
 from src.models import RetrievalCandidate, VerifiedSection
 from src.storage.sqlite_store import SQLiteLawStore
 
+_WS_RE = re.compile(r"\s+")
+
 
 def _normalize_ws(text: str) -> str:
-    return re.sub(r"\s+", " ", text.strip()).lower()
+    return _WS_RE.sub(" ", text.strip()).lower()
 
 
-def quote_exists_in_case(quote: str, case_text: str) -> bool:
+def quote_exists_in_case(quote: str, case_text: str, *, _norm_case_text: str | None = None) -> bool:
     """Verify that the supporting quote actually appears in the case file (whitespace-normalized)."""
     q = _normalize_ws(quote)
     if not q:
         return False
-    return q in _normalize_ws(case_text)
+    haystack = _norm_case_text if _norm_case_text is not None else _normalize_ws(case_text)
+    return q in haystack
 
 
 def apply_guardrails(
@@ -32,33 +35,37 @@ def apply_guardrails(
     store: SQLiteLawStore,
 ) -> tuple[list[VerifiedSection], list[dict[str, str]]]:
     """
-    Enforce hard invariants from Section 6 of the project plan:
+    Enforce hard invariants from Section 6 of the project plan in O(N + |T|):
     1. Reject any section number not present in `retrieved_candidates` (no invented sections).
     2. Reject inactive/repealed statutory sections.
-    3. Verify every supporting quote exists in `case_text`; downgrade `applies` without a valid quote
-       to `needs_more_information`.
-    4. Replace section title, text, exceptions, punishment, and status notes strictly from SQLite.
+    3. Verify every supporting quote against pre-normalized `case_text` (normalized once).
+    4. Replace section title, text, exceptions, punishment, and status notes via O(1) store cache.
     """
     allowed_sections = {c.section for c in retrieved_candidates}
+    norm_case_text = _normalize_ws(case_text)
+    sec_numbers = [item.section for item in llm_evaluations if item.section in allowed_sections]
+    db_sec_map = store.get_sections_by_numbers(act, sec_numbers)
+
     accepted: list[VerifiedSection] = []
     rejected_or_flagged: list[dict[str, str]] = []
+    act_upper = act.upper()
 
     for item in llm_evaluations:
         if item.section not in allowed_sections:
             rejected_or_flagged.append(
                 {
-                    "act": act.upper(),
+                    "act": act_upper,
                     "section": item.section,
                     "reason": f"Rejected by guardrail: section '{item.section}' was not in retrieved candidates.",
                 }
             )
             continue
 
-        db_sec = store.get_section(act, item.section)
+        db_sec = db_sec_map.get(item.section.strip())
         if db_sec is None:
             rejected_or_flagged.append(
                 {
-                    "act": act.upper(),
+                    "act": act_upper,
                     "section": item.section,
                     "reason": f"Rejected by guardrail: section '{item.section}' not found in SQLite store for {act}.",
                 }
@@ -76,7 +83,9 @@ def apply_guardrails(
             continue
 
         notes: list[str] = list(item.guardrail_notes)
-        has_valid_quote = quote_exists_in_case(item.supporting_quote, case_text)
+        has_valid_quote = quote_exists_in_case(
+            item.supporting_quote, case_text, _norm_case_text=norm_case_text
+        )
         status = item.status
         cleaned_quote = item.supporting_quote
         if status == "background" and not has_valid_quote:

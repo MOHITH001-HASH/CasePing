@@ -338,6 +338,22 @@ ACT_DEFAULT_CATEGORY: dict[str, str] = {
     "SMA_1954": "divorce_separation",
 }
 
+# Precompiled single-pass regex matchers per category: reduces ~160 scans/section to ~11 DFA scans.
+_CATEGORY_BOUNDARY_RE: dict[str, re.Pattern[str]] = {
+    cat: re.compile(
+        r"\b(?:" + "|".join(re.escape(kw) for kw in sorted(kws, key=len, reverse=True)) + r")",
+        re.IGNORECASE,
+    )
+    for cat, kws in CATEGORY_KEYWORDS.items()
+}
+_CATEGORY_SUBSTR_RE: dict[str, re.Pattern[str]] = {
+    cat: re.compile(
+        "|".join(re.escape(kw) for kw in sorted(kws, key=len, reverse=True)),
+        re.IGNORECASE,
+    )
+    for cat, kws in CATEGORY_KEYWORDS.items()
+}
+
 
 def assign_categories(
     title: str,
@@ -347,42 +363,38 @@ def assign_categories(
     act: str = "",
     law_type: str = "criminal",
 ) -> list[str]:
-    """Assign one or more category tags to a statute section based on Act, chapter, and text cues."""
+    """Assign one or more category tags to a statute section in one compiled regex pass per category."""
     act_upper = act.upper()
+    haystack = f"{chapter} {title} {text}"
     if act_upper in ACT_DEFAULT_CATEGORY:
         base = ACT_DEFAULT_CATEGORY[act_upper]
         matched = [base]
-        haystack = f"{chapter} {title} {text}".lower()
         for cat in CIVIL_CATEGORIES:
             if cat == base:
                 continue
-            if any(re.search(rf"\b{re.escape(kw)}", haystack) for kw in CATEGORY_KEYWORDS[cat]):
+            if _CATEGORY_BOUNDARY_RE[cat].search(haystack):
                 matched.append(cat)
         return matched
 
-    haystack = f"{chapter} {title} {text}".lower()
     matched = []
     search_pool = CIVIL_CATEGORIES if law_type == "civil" else CRIMINAL_CATEGORIES
     for category in search_pool:
-        for kw in CATEGORY_KEYWORDS[category]:
-            if re.search(rf"\b{re.escape(kw)}", haystack):
-                matched.append(category)
-                break
+        if _CATEGORY_BOUNDARY_RE[category].search(haystack):
+            matched.append(category)
     return matched or (["contracts_damages"] if law_type == "civil" else ["public_order"])
 
 
 def predict_fact_categories(fact_description: str, *, fact_domain: str = "criminal") -> list[str]:
     """
-    Predict candidate categories for an extracted case fact.
+    Predict candidate categories for an extracted case fact using precompiled keyword DFAs.
     The caller always adds `GENERAL_CATEGORY` (for criminal) + a global search fallback.
     """
-    text = fact_description.lower()
     pool = CRIMINAL_CATEGORIES if fact_domain == "criminal" else CIVIL_CATEGORIES
     scores: list[tuple[int, str]] = []
     for category in pool:
         if category == GENERAL_CATEGORY:
             continue
-        hits = sum(1 for kw in CATEGORY_KEYWORDS[category] if kw in text)
+        hits = len({m.group(0).lower() for m in _CATEGORY_SUBSTR_RE[category].finditer(fact_description)})
         if hits > 0:
             scores.append((hits, category))
     scores.sort(reverse=True)

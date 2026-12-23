@@ -136,14 +136,15 @@ def verify_candidates(
     if cur_batch:
         batches.append(cur_batch)
 
+    facts_json = json.dumps([f.__dict__ for f in extraction.facts], separators=(",", ":"))
     results: list[VerifiedSection] = []
     for batch in batches:
         user_prompt = (
             f"ACT: {act} (law_type={law_type}, module={module})\n"
             f"{ingredient_note}\n\n"
-            f"EXTRACTED FACTS:\n{json.dumps([f.__dict__ for f in extraction.facts], indent=2)}\n\n"
+            f"EXTRACTED FACTS:\n{facts_json}\n\n"
             f"CASE FILE:\n\"\"\"\n{case_text}\n\"\"\"\n\n"
-            f"RETRIEVED CANDIDATE SECTIONS:\n{json.dumps(batch, indent=2)}"
+            f"RETRIEVED CANDIDATE SECTIONS:\n{json.dumps(batch, separators=(',', ':'))}"
         )
 
         payload = llm.generate_json(VERIFICATION_SYSTEM_PROMPT, user_prompt)
@@ -154,9 +155,9 @@ def verify_candidates(
             retry_prompt = (
                 f"ACT: {act} (law_type={law_type}, module={module})\n"
                 f"{ingredient_note}\n\n"
-                f"EXTRACTED FACTS:\n{json.dumps([f.__dict__ for f in extraction.facts], indent=2)}\n\n"
+                f"EXTRACTED FACTS:\n{facts_json}\n\n"
                 f"CASE FILE:\n\"\"\"\n{case_text}\n\"\"\"\n\n"
-                f"RETRIEVED CANDIDATE SECTIONS:\n{json.dumps(missing_batch, indent=2)}"
+                f"RETRIEVED CANDIDATE SECTIONS:\n{json.dumps(missing_batch, separators=(',', ':'))}"
             )
             retry_payload = llm.generate_json(VERIFICATION_SYSTEM_PROMPT, retry_prompt)
             raw_evals.extend(ev for ev in retry_payload.get("evaluations", []) if isinstance(ev, dict))

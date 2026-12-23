@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import functools
 import json
 import logging
 import re
@@ -10,6 +11,32 @@ from pathlib import Path
 from src.models import CaseNote, VerifiedSection
 
 _STATUS_ORDER = {"applies": 0, "needs_more_information": 1, "background": 2, "does_not_apply": 3}
+
+_ILLUST_BLOCK_RE = re.compile(
+    r"(?ims)(?:^|\n)\s*Illustrations?\.?\s*\n.*?(?=\n\s*(?:\(\d+[A-Z]?\)|Explanation\b|Provided\b)|\Z)"
+)
+_NL_COLLAPSE_RE = re.compile(r"\n{3,}")
+_LEADIN_NL_RE = re.compile(r"\s*\n\s*")
+_PAREN_SUB_RE = re.compile(r"\((\d+[A-Z]?)\)")
+_BARE_SUB_RE = re.compile(r"^\s*(\d+[A-Z]?)\s*$", re.IGNORECASE)
+_CLAUSE_FIND_RE = re.compile(r"\(([a-z]{1,3})\)")
+_FIRST_CLAUSE_RE = re.compile(r"(?m)^[ \t]*(?:\d+\[)?\([a-z]{1,3}\)\s+")
+_JOIN_INLINE_NL_RE = re.compile(r"(?<!\n)\n(?!\n|\(\d+|\([a-z]+|\d+\[\(|Explanation|Provided)")
+
+
+@functools.lru_cache(maxsize=128)
+def _compiled_sub_re(sub_num: str) -> re.Pattern[str]:
+    return re.compile(
+        rf"(?ms)(?:^|\n)[ \t]*(?:\d+[A-Z]?\.\s*(?:[^\n]{{0,120}}?[—–-]\s*)?)?(?:\d+\[)?(?P<blk>\({re.escape(sub_num)}\)\s+.*?)(?=\n[ \t]*(?:\d+\[)?\(\d+[A-Z]?\)\s+|\Z)"
+    )
+
+
+@functools.lru_cache(maxsize=128)
+def _compiled_clause_re(cl: str, is_roman: bool) -> re.Pattern[str]:
+    stop_pat = r"\([a-z]{1,3}\)" if is_roman else r"\((?!i+\)|iv\)|v\)|vi+\))[a-z]{1,3}\)"
+    return re.compile(
+        rf"(?ms)^[ \t]*(?:\d+\[)?\({re.escape(cl)}\)\s+.*?(?=\n[ \t]*(?:\d+\[)?{stop_pat}\s+|\n[ \t]*(?:Explanation|Provided)\b|\Z)"
+    )
 
 _FONT_CANDIDATES = (
     (
@@ -35,16 +62,12 @@ _FONT_CANDIDATES = (
 
 def _strip_illustrations(text: str) -> str:
     """Remove Illustrations blocks inside a section/excerpt without eating subsequent numbered sub-sections."""
-    cleaned = re.sub(
-        r"(?ims)(?:^|\n)\s*Illustrations?\.?\s*\n.*?(?=\n\s*(?:\(\d+[A-Z]?\)|Explanation\b|Provided\b)|\Z)",
-        "\n",
-        text,
-    )
-    return re.sub(r"\n{3,}", "\n\n", cleaned).strip()
+    cleaned = _ILLUST_BLOCK_RE.sub("\n", text)
+    return _NL_COLLAPSE_RE.sub("\n\n", cleaned).strip()
 
 
 def _clean_lead_in(text: str) -> str:
-    return re.sub(r"\s*\n\s*", " ", text).strip()
+    return _LEADIN_NL_RE.sub(" ", text).strip()
 
 
 def extract_relevant_excerpt(
@@ -64,25 +87,22 @@ def extract_relevant_excerpt(
     clauses: list[str] = []
 
     if relevant_subsection:
-        m_paren = re.search(r"\((\d+[A-Z]?)\)", relevant_subsection)
+        m_paren = _PAREN_SUB_RE.search(relevant_subsection)
         if m_paren:
             sub_num = m_paren.group(1)
-        elif re.match(r"^\s*(\d+[A-Z]?)\s*$", relevant_subsection, re.IGNORECASE):
+        elif _BARE_SUB_RE.match(relevant_subsection):
             sub_num = relevant_subsection.strip()
-        clauses = list(dict.fromkeys(re.findall(r"\(([a-z]{1,3})\)", relevant_subsection)))
+        clauses = list(dict.fromkeys(_CLAUSE_FIND_RE.findall(relevant_subsection)))
 
     excerpt = raw
     if sub_num:
-        sub_start = re.compile(
-            rf"(?ms)(?:^|\n)[ \t]*(?:\d+[A-Z]?\.\s*(?:[^\n]{{0,120}}?[—–-]\s*)?)?(?:\d+\[)?(?P<blk>\({re.escape(sub_num)}\)\s+.*?)(?=\n[ \t]*(?:\d+\[)?\(\d+[A-Z]?\)\s+|\Z)"
-        )
-        match = sub_start.search(raw)
+        match = _compiled_sub_re(sub_num).search(raw)
         if match:
             excerpt = match.group("blk").strip()
 
     # Narrow to cited letter/roman clause(s) while ALWAYS preserving the full lead-in
     if clauses:
-        first_cl = re.search(r"(?m)^[ \t]*(?:\d+\[)?\([a-z]{1,3}\)\s+", excerpt)
+        first_cl = _FIRST_CLAUSE_RE.search(excerpt)
         if first_cl:
             lead_in = _clean_lead_in(excerpt[: first_cl.start()])
             extracted_clauses: list[str] = []
@@ -90,23 +110,14 @@ def extract_relevant_excerpt(
                 # If single letter clause contains nested roman sub-clauses (e.g. 35(1)(a) -> (i), (ii)),
                 # stop only at the next letter clause (not nested (i)/(ii)/(iii)/(iv)/(v)), unless cl itself is roman.
                 is_roman = cl in {"i", "ii", "iii", "iv", "v", "vi", "vii", "ia", "ib", "ic", "iia", "iiia"}
-                stop_pat = (
-                    r"\([a-z]{1,3}\)"
-                    if is_roman
-                    else r"\((?!i+\)|iv\)|v\)|vi+\))[a-z]{1,3}\)"
-                )
-                cl_re = re.compile(
-                    rf"(?ms)^[ \t]*(?:\d+\[)?\({re.escape(cl)}\)\s+.*?(?=\n[ \t]*(?:\d+\[)?{stop_pat}\s+|\n[ \t]*(?:Explanation|Provided)\b|\Z)"
-                )
-                cl_match = cl_re.search(excerpt[first_cl.start() :])
+                cl_match = _compiled_clause_re(cl, is_roman).search(excerpt[first_cl.start() :])
                 if cl_match:
                     extracted_clauses.append(cl_match.group(0).strip())
             if extracted_clauses:
-                joined = "\n".join(part for part in [lead_in, *extracted_clauses] if part)
-                excerpt = joined
+                excerpt = "\n".join(part for part in [lead_in, *extracted_clauses] if part)
 
     final_text = excerpt if include_illustrations else _strip_illustrations(excerpt)
-    return re.sub(r"(?<!\n)\n(?!\n|\(\d+|\([a-z]+|\d+\[\(|Explanation|Provided)", " ", final_text).strip()
+    return _JOIN_INLINE_NL_RE.sub(" ", final_text).strip()
 
 
 def _safe_latin1(text: str) -> str:

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from collections import deque
+
 from src.config import Settings
 from src.guardrails import apply_guardrails
 from src.law_selector import select_laws_for_case
@@ -25,6 +27,98 @@ CIVIL_LIMITATION_DISCLAIMER = (
     "LIMITATION & PROCEDURE NOT CHECKED: Limitation Act timelines and Code of Civil Procedure (CPC) "
     "requirements are outside CasePing v1. A matching civil section does not guarantee a claim can still be filed."
 )
+
+
+class _AhoCorasickMatcher:
+    """Single-pass O(|text| + matches) multi-pattern automaton replacing repeated linear `in` scans."""
+
+    def __init__(self, patterns: tuple[str, ...]) -> None:
+        self._goto: list[dict[str, int]] = [{}]
+        self._fail: list[int] = [0]
+        self._out: list[list[str]] = [[]]
+
+        for pat in patterns:
+            state = 0
+            for ch in pat:
+                nxt = self._goto[state].get(ch)
+                if nxt is None:
+                    nxt = len(self._goto)
+                    self._goto[state][ch] = nxt
+                    self._goto.append({})
+                    self._fail.append(0)
+                    self._out.append([])
+                state = nxt
+            self._out[state].append(pat)
+
+        queue: deque[int] = deque()
+        for ch, nxt in self._goto[0].items():
+            self._fail[nxt] = 0
+            queue.append(nxt)
+
+        while queue:
+            r = queue.popleft()
+            for ch, s in self._goto[r].items():
+                queue.append(s)
+                f = self._fail[r]
+                while f and ch not in self._goto[f]:
+                    f = self._fail[f]
+                self._fail[s] = self._goto[f].get(ch, 0)
+                if self._out[self._fail[s]]:
+                    self._out[s].extend(self._out[self._fail[s]])
+
+    def find_all(self, text: str) -> set[str]:
+        found: set[str] = set()
+        state = 0
+        goto = self._goto
+        fail = self._fail
+        out = self._out
+        for ch in text:
+            while state and ch not in goto[state]:
+                state = fail[state]
+            state = goto[state].get(ch, 0)
+            if out[state]:
+                found.update(out[state])
+        return found
+
+
+_CUE_RULES: tuple[tuple[str, tuple[str, ...], tuple[tuple[str, str], ...]], ...] = (
+    ("CONTRACT_1872", ("compensation", "damages", "breach", "refund", "non-delivery"), (("73", "rule:civil_compensation_claim"), ("75", "rule:rescission_compensation"))),
+    ("CONTRACT_1872", ("fraud", "forged", "false", "deceiv", "misrepresent"), (("17", "rule:civil_fraud_claim"), ("19", "rule:voidable_fraud"))),
+    ("BNS", ("dowry", "cruelty", "matrimonial", "harassed"), (("85", "rule:matrimonial_cruelty"), ("86", "rule:cruelty_definition"))),
+    ("BNS", ("two men", "both men", "acted together", "acting together", "shared plan", "common intention"), (("3", "rule:common_intention"),)),
+    ("BNS", ("broke open", "break-in", "broke into", "house-breaking", "without permission"), (("329", "rule:trespass"), ("331", "rule:house_breaking"))),
+    ("BNS", ("beat", "beaten", "wooden stick", "swelling", "hurt", "assault", "wound"), (("115", "rule:hurt"),)),
+    ("BNS", ("stole", "stolen", "theft", "jewellery"), (("303", "rule:theft"), ("305", "rule:theft_in_dwelling"))),
+    ("BNS", ("threaten", "threatened", "threat to", "intimidat"), (("351", "rule:criminal_intimidation"),)),
+    ("BNS", ("forged", "forgery", "false document"), (("336", "rule:forgery"), ("340", "rule:using_forged_document"))),
+    ("BNS", ("entrusted", "safe custody", "misappropriated", "pocketed", "breach of trust"), (("316", "rule:criminal_breach_of_trust"),)),
+    ("CONSUMER_2019", ("consumer complaint", "consumer protection", "district commission", "redressal commission", "defective", "deficient", "deficiency in service"), (("35", "rule:consumer_complaint"), ("2", "rule:consumer_definitions"), ("34", "rule:consumer_jurisdiction"), ("39", "rule:consumer_reliefs"))),
+    ("SPECIFIC_RELIEF_1963", ("specific performance",), (("10", "rule:specific_performance"), ("14", "rule:contracts_not_enforceable"), ("16", "rule:personal_bars"), ("20", "rule:substituted_performance"))),
+    ("SPECIFIC_RELIEF_1963", ("perpetual injunction", "injunction"), (("38", "rule:perpetual_injunction"),)),
+    ("TPA_1882", ("lease", "tenancy", "month-to-month", "notice to quit"), (("105", "rule:lease_defined"), ("106", "rule:lease_notice"))),
+    ("TPA_1882", ("sale deed", "immovable", "purchase"), (("54", "rule:sale_of_immovable"), ("55", "rule:buyer_seller_liabilities"))),
+    ("HMA_1955", ("cruelty", "divorce"), (("13", "rule:divorce_cruelty"),)),
+    ("HMA_1955", ("maintenance", "pendente lite"), (("24", "rule:interim_maintenance"),)),
+    ("SMA_1954", ("mutual consent", "mutually agreed"), (("28", "rule:mutual_consent_divorce"), ("29", "rule:one_year_bar"))),
+    ("IPC", ("dowry", "cruelty", "matrimonial", "harassed"), (("498A", "rule:matrimonial_cruelty"),)),
+    ("IPC", ("two men", "both men", "acted together", "acting together", "shared plan", "common intention"), (("34", "rule:common_intention"),)),
+    ("IPC", ("fracture", "grievous hurt"), (("320", "rule:grievous_hurt"), ("325", "rule:punishment_grievous_hurt"))),
+    ("IPC", ("mischief", "smashed", "damaged", "destroyed", "damage to property"), (("425", "rule:mischief"), ("427", "rule:mischief_damage"))),
+    ("IPC", ("entered", "without permission", "trespass"), (("441", "rule:trespass"), ("447", "rule:trespass_punishment"))),
+    ("IPC", ("entrusted", "safe custody", "misappropriated", "pocketed", "breach of trust"), (("405", "rule:criminal_breach_of_trust"), ("406", "rule:punishment_cbt"))),
+)
+
+_ALL_CUE_PATTERNS: tuple[str, ...] = tuple(
+    sorted(
+        {
+            *(kw for _, kws, _ in _CUE_RULES for kw in kws),
+            "beat", "hurt", "threatened", "threat",
+            "cheating", "cheat", "falsely represented", "forged", "false",
+            "transferred", "misappropriated", "induc",
+        }
+    )
+)
+_CUE_MATCHER = _AhoCorasickMatcher(_ALL_CUE_PATTERNS)
 
 
 class CasePingPipeline:
@@ -67,103 +161,38 @@ class CasePingPipeline:
         case_text: str,
         extraction,
         merged: list[RetrievalCandidate],
+        _text_cues: set[str] | None = None,
     ) -> list[RetrievalCandidate]:
         """
-        Apply explicit legal domain rules before verification:
-        - Civil contract/compensation claim -> always check CONTRACT_1872 s.73 (and s.17 if fraud/forged)
-        - Dowry / matrimonial cruelty -> always check BNS s.85 (or IPC s.498A)
-        - Multiple offenders acting together -> always check BNS s.3 (for s.3(5))
+        Apply explicit legal domain rules before verification in O(1) using pre-scanned cues.
         """
-        text_l = case_text.lower()
-        relief_l = " ".join(extraction.relief_sought).lower()
-        to_add: list[tuple[str, str]] = []
+        cues = _text_cues if _text_cues is not None else _CUE_MATCHER.find_all(case_text.lower())
+        relief_cues = (
+            _CUE_MATCHER.find_all(" ".join(extraction.relief_sought).lower())
+            if act == "CONTRACT_1872"
+            else set()
+        )
+        combined_cues = cues | relief_cues
 
-        if act == "CONTRACT_1872":
-            if any(k in text_l or k in relief_l for k in ("compensation", "damages", "breach", "refund", "non-delivery")):
-                to_add.extend([("73", "rule:civil_compensation_claim"), ("75", "rule:rescission_compensation")])
-            if any(k in text_l for k in ("fraud", "forged", "false", "deceiv", "misrepresent")):
-                to_add.extend([("17", "rule:civil_fraud_claim"), ("19", "rule:voidable_fraud")])
+        to_add: list[tuple[str, str]] = []
+        for rule_act, keywords, additions in _CUE_RULES:
+            if rule_act != act:
+                continue
+            pool = combined_cues if (act == "CONTRACT_1872" and additions[0][0] == "73") else cues
+            if any(k in pool for k in keywords):
+                to_add.extend(additions)
 
         if act == "BNS":
-            if extraction.family_metadata.cruelty_alleged or any(
-                k in text_l for k in ("dowry", "cruelty", "matrimonial", "harassed")
-            ):
+            if extraction.family_metadata.cruelty_alleged:
                 to_add.extend([("85", "rule:matrimonial_cruelty"), ("86", "rule:cruelty_definition")])
-            if any(k in text_l for k in ("two men", "both men", "acted together", "acting together", "shared plan", "common intention")):
-                to_add.append(("3", "rule:common_intention"))
-            if any(k in text_l for k in ("broke open", "break-in", "broke into", "house-breaking", "without permission")):
-                to_add.extend([("329", "rule:trespass"), ("331", "rule:house_breaking")])
-            if any(k in text_l for k in ("beat", "beaten", "wooden stick", "swelling", "hurt", "assault", "wound")):
-                to_add.append(("115", "rule:hurt"))
-            if any(k in text_l for k in ("stole", "stolen", "theft", "jewellery")):
-                to_add.extend([("303", "rule:theft"), ("305", "rule:theft_in_dwelling")])
-            if any(k in text_l for k in ("stole", "theft", "jewellery")) and any(
-                k in text_l for k in ("beat", "hurt", "threatened", "threat")
-            ):
+            if ({"stole", "theft", "jewellery"} & cues) and ({"beat", "hurt", "threatened", "threat"} & cues):
                 to_add.append(("309", "rule:robbery_with_hurt"))
-            if any(k in text_l for k in ("threaten", "threatened", "threat to", "intimidat")):
-                to_add.append(("351", "rule:criminal_intimidation"))
-            if any(k in text_l for k in ("cheating", "cheat", "falsely represented")) or (
-                any(k in text_l for k in ("forged", "false"))
-                and any(k in text_l for k in ("transferred", "misappropriated", "induc"))
+            if ({"cheating", "cheat", "falsely represented"} & cues) or (
+                ({"forged", "false"} & cues) and ({"transferred", "misappropriated", "induc"} & cues)
             ):
                 to_add.append(("318", "rule:cheating"))
-            if any(k in text_l for k in ("forged", "forgery", "false document")):
-                to_add.extend([("336", "rule:forgery"), ("340", "rule:using_forged_document")])
-            if any(k in text_l for k in ("entrusted", "safe custody", "misappropriated", "pocketed", "breach of trust")):
-                to_add.append(("316", "rule:criminal_breach_of_trust"))
-
-        if act == "CONSUMER_2019":
-            if any(k in text_l for k in ("consumer complaint", "consumer protection", "district commission", "redressal commission", "defective", "deficient", "deficiency in service")):
-                to_add.extend([
-                    ("35", "rule:consumer_complaint"),
-                    ("2", "rule:consumer_definitions"),
-                    ("34", "rule:consumer_jurisdiction"),
-                    ("39", "rule:consumer_reliefs"),
-                ])
-
-        if act == "SPECIFIC_RELIEF_1963":
-            if "specific performance" in text_l:
-                to_add.extend([
-                    ("10", "rule:specific_performance"),
-                    ("14", "rule:contracts_not_enforceable"),
-                    ("16", "rule:personal_bars"),
-                    ("20", "rule:substituted_performance"),
-                ])
-            if "perpetual injunction" in text_l or "injunction" in text_l:
-                to_add.append(("38", "rule:perpetual_injunction"))
-
-        if act == "TPA_1882":
-            if any(k in text_l for k in ("lease", "tenancy", "month-to-month", "notice to quit")):
-                to_add.extend([("105", "rule:lease_defined"), ("106", "rule:lease_notice")])
-            if any(k in text_l for k in ("sale deed", "immovable", "purchase")):
-                to_add.extend([("54", "rule:sale_of_immovable"), ("55", "rule:buyer_seller_liabilities")])
-
-        if act == "HMA_1955":
-            if "cruelty" in text_l or "divorce" in text_l:
-                to_add.append(("13", "rule:divorce_cruelty"))
-            if "maintenance" in text_l or "pendente lite" in text_l:
-                to_add.append(("24", "rule:interim_maintenance"))
-
-        if act == "SMA_1954":
-            if "mutual consent" in text_l or "mutually agreed" in text_l:
-                to_add.extend([("28", "rule:mutual_consent_divorce"), ("29", "rule:one_year_bar")])
-
-        if act == "IPC":
-            if extraction.family_metadata.cruelty_alleged or any(
-                k in text_l for k in ("dowry", "cruelty", "matrimonial", "harassed")
-            ):
-                to_add.append(("498A", "rule:matrimonial_cruelty"))
-            if any(k in text_l for k in ("two men", "both men", "acted together", "acting together", "shared plan", "common intention")):
-                to_add.append(("34", "rule:common_intention"))
-            if any(k in text_l for k in ("fracture", "grievous hurt")):
-                to_add.extend([("320", "rule:grievous_hurt"), ("325", "rule:punishment_grievous_hurt")])
-            if any(k in text_l for k in ("mischief", "smashed", "damaged", "destroyed", "damage to property")):
-                to_add.extend([("425", "rule:mischief"), ("427", "rule:mischief_damage")])
-            if any(k in text_l for k in ("entered", "without permission", "trespass")):
-                to_add.extend([("441", "rule:trespass"), ("447", "rule:trespass_punishment")])
-            if any(k in text_l for k in ("entrusted", "safe custody", "misappropriated", "pocketed", "breach of trust")):
-                to_add.extend([("405", "rule:criminal_breach_of_trust"), ("406", "rule:punishment_cbt")])
+        elif act == "IPC" and extraction.family_metadata.cruelty_alleged:
+            to_add.append(("498A", "rule:matrimonial_cruelty"))
 
         existing_map = {c.section: c for c in merged}
         missing_nums = [sec for sec, _ in to_add if sec not in existing_map]
@@ -207,6 +236,9 @@ class CasePingPipeline:
         law_selection = select_laws_for_case(
             extraction, custom_act=custom_act, case_text=case_text
         )
+
+        # Pre-scan case text once in O(|text|) for mandatory rules & post-verification hard checks.
+        text_cues = _CUE_MATCHER.find_all(case_text.lower())
 
         all_verified: list[VerifiedSection] = []
         all_candidates: list[RetrievalCandidate] = []
@@ -272,35 +304,35 @@ class CasePingPipeline:
                 case_text=case_text,
                 extraction=extraction,
                 merged=merged_candidates,
+                _text_cues=text_cues,
             )
-            # Keep verification balanced across ALL facts + mandatory rules + related links (up to 18 total)
-            rule_cands = [c for c in merged_candidates if any(p.startswith("rule:") for p in c.source_paths)]
-            related_cands = [c for c in merged_candidates if any(p.startswith("related_to:") for p in c.source_paths)]
-            selected_map: dict[str, RetrievalCandidate] = {c.section: c for c in rule_cands}
+            # Single-pass O(C) bucketed selection across mandatory rules, fact queues, and related links (max 18)
+            selected_map: dict[str, RetrievalCandidate] = {}
+            related_cands: list[RetrievalCandidate] = []
+            for c in merged_candidates:
+                if any(p.startswith("rule:") for p in c.source_paths):
+                    selected_map[c.section] = c
+                elif any(p.startswith("related_to:") for p in c.source_paths):
+                    related_cands.append(c)
 
-            # Reserve up to 4 slots for top related_to links, then fill remaining via round-robin across facts
-            max_len = max((len(fc) for fc in per_fact_candidates), default=0)
             fact_budget = max(0, 18 - min(len(related_cands), 4))
-            for idx in range(max_len):
-                for fc in per_fact_candidates:
-                    if idx < len(fc):
-                        cand = fc[idx]
-                        if cand.section not in selected_map:
-                            selected_map[cand.section] = cand
-                        if len(selected_map) >= fact_budget:
-                            break
-                if len(selected_map) >= fact_budget:
-                    break
+            fact_queues = deque(deque(fc) for fc in per_fact_candidates if fc)
+            while fact_queues and len(selected_map) < fact_budget:
+                q = fact_queues.popleft()
+                cand = q.popleft()
+                if cand.section not in selected_map:
+                    selected_map[cand.section] = cand
+                if q:
+                    fact_queues.append(q)
+
             for cand in related_cands:
                 if len(selected_map) >= 18:
                     break
-                if cand.section not in selected_map:
-                    selected_map[cand.section] = cand
+                selected_map.setdefault(cand.section, cand)
             for cand in merged_candidates:
                 if len(selected_map) >= 18:
                     break
-                if cand.section not in selected_map:
-                    selected_map[cand.section] = cand
+                selected_map.setdefault(cand.section, cand)
             merged_candidates = list(selected_map.values())
             all_candidates.extend(merged_candidates)
 
@@ -329,9 +361,7 @@ class CasePingPipeline:
             all_verified.extend(verified)
             all_rejected.extend(rejected)
 
-        # Hard check: flag if the case text explicitly names an offence (e.g. 'cheating' / 'mischief')
-        # that failed to appear in the verified output
-        text_l = case_text.lower()
+        # Hard check: reuse single-pass Aho-Corasick cues without re-scanning case_text
         selected_act_names = {p.act for p in law_selection.selected_acts}
         returned_pairs = {
             (v.act, v.section)
@@ -339,9 +369,9 @@ class CasePingPipeline:
             if v.status in {"applies", "needs_more_information"}
         }
         hard_expected: list[tuple[str, str, str]] = []
-        if "BNS" in selected_act_names and "cheating" in text_l:
+        if "BNS" in selected_act_names and "cheating" in text_cues:
             hard_expected.append(("BNS", "318", "Case text explicitly names 'cheating'"))
-        if "IPC" in selected_act_names and any(k in text_l for k in ("mischief", "smashed")):
+        if "IPC" in selected_act_names and ({"mischief", "smashed"} & text_cues):
             hard_expected.append(("IPC", "425", "Case text describes mischief / smashing property"))
             hard_expected.append(("IPC", "427", "Case text describes mischief causing Rs. 50+ property damage"))
         for h_act, h_sec, h_msg in hard_expected:

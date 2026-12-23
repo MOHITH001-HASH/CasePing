@@ -102,11 +102,8 @@ def main() -> None:
     settings = Settings()
     if args.provider:
         settings.llm_provider = args.provider
-    store = SQLiteLawStore(settings.sqlite_path)
-    bm25_indexes = {
-        p.stem.replace("bm25_", "").upper(): BM25Index.load(p)
-        for p in settings.processed_dir.glob("bm25_*.pkl")
-    }
+    store = SQLiteLawStore(settings.sqlite_path, preload=True)
+    bm25_indexes = BM25Index.discover_indexes(settings.processed_dir)
     vector_store = None
     if not args.no_vectors:
         from src.storage.vector_store import ChromaVectorStore

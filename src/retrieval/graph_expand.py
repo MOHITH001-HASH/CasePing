@@ -1,4 +1,4 @@
-"""Merge candidates across facts and expand along related-section links."""
+"""Merge candidates across facts and expand along related-section links with O(1) deduplication."""
 
 from __future__ import annotations
 
@@ -18,30 +18,42 @@ def merge_and_expand_related(
 ) -> list[RetrievalCandidate]:
     """
     Merge candidates across all extracted facts for an Act and follow `related` links
-    (e.g., theft + hurt surfaces robbery) so multi-offence sections are not missed.
+    using O(1) set deduplication and batch/cached section lookups.
     """
     merged: dict[str, RetrievalCandidate] = {}
+    seen_paths: dict[str, set[str]] = {}
+    seen_fids: dict[str, set[str]] = {}
 
     for fact_cands in per_fact_candidates:
         for cand in fact_cands:
-            existing = merged.get(cand.section)
+            sec = cand.section
+            existing = merged.get(sec)
             if existing is None:
-                merged[cand.section] = RetrievalCandidate(
+                paths = list(dict.fromkeys(cand.source_paths))
+                fids = list(dict.fromkeys(cand.matched_fact_ids))
+                merged[sec] = RetrievalCandidate(
                     act=cand.act,
                     law_type=cand.law_type,
-                    section=cand.section,
+                    section=sec,
                     title=cand.title,
                     score=cand.score,
-                    source_paths=list(cand.source_paths),
-                    matched_fact_ids=list(cand.matched_fact_ids),
+                    source_paths=paths,
+                    matched_fact_ids=fids,
                 )
+                seen_paths[sec] = set(paths)
+                seen_fids[sec] = set(fids)
             else:
-                existing.score = max(existing.score, cand.score)
+                if cand.score > existing.score:
+                    existing.score = cand.score
+                sp = seen_paths[sec]
                 for p in cand.source_paths:
-                    if p not in existing.source_paths:
+                    if p not in sp:
+                        sp.add(p)
                         existing.source_paths.append(p)
+                sf = seen_fids[sec]
                 for fid in cand.matched_fact_ids:
-                    if fid not in existing.matched_fact_ids:
+                    if fid not in sf:
+                        sf.add(fid)
                         existing.matched_fact_ids.append(fid)
 
     seed_sections = sorted(merged.values(), key=lambda c: c.score, reverse=True)
@@ -52,11 +64,12 @@ def merge_and_expand_related(
     act_seeds = RELATED_SEEDS_BY_ACT.get(act.upper(), {})
     for cand in seed_sections:
         sec_obj = db_sections.get(cand.section)
-        links: list[str] = list(sec_obj.related) if sec_obj else []
+        links = dict.fromkeys(sec_obj.related) if sec_obj else {}
         for seed_rel in act_seeds.get(cand.section, []):
-            if seed_rel not in links:
-                links.append(seed_rel)
-        for rel_num in links[:max_related_per_candidate]:
+            links.setdefault(seed_rel, None)
+        for idx, rel_num in enumerate(links):
+            if idx >= max_related_per_candidate:
+                break
             if rel_num not in merged and rel_num not in related_parent:
                 related_to_fetch.append(rel_num)
                 related_parent[rel_num] = (cand.section, cand.score * related_decay)
